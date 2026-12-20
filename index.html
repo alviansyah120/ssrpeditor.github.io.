@@ -1,0 +1,3592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#8b5cf6">
+<meta name="description" content="SSRP Editor SA:MP — Buat screenshot Roleplay GTA San Andreas Multiplayer dengan chatlog auto-color, efek sinematik, dan overlay foto. Gratis, tanpa Photoshop, langsung di browser HP maupun PC.">
+<meta name="author" content="piann120">
+<meta name="keywords" content="SSRP, GTA SA:MP, San Andreas Multiplayer, Screenshot Editor, Roleplay, JGRP, Chatlog SA:MP, Photo Editor, SAMP">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="SSRP Editor SA:MP - by piann120">
+<meta property="og:description" content="Buat screenshot Roleplay GTA SA:MP keren tanpa Photoshop! Chatlog auto-color SA:MP, efek sinematik, overlay foto, dan export PNG resolusi penuh — gratis dan langsung dari browser.">
+<meta property="og:image" content="https://i.imgur.com/placeholder-ssrp-cover.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:site_name" content="SSRP Editor">
+<meta property="og:locale" content="id_ID">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SSRP Editor SA:MP - by piann120">
+<meta name="twitter:description" content="Buat screenshot Roleplay GTA SA:MP keren tanpa Photoshop! Chatlog auto-color, efek sinematik, overlay foto.">
+<meta name="twitter:image" content="https://i.imgur.com/placeholder-ssrp-cover.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SSRP Editor">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="SSRP Editor">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Cpath d='M32 40h-4v22h44V40h-4l-3-6h-8l-3 6H38l-3-6h-8z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='51' r='9' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Cpath d='M32 40h-4v22h44V40h-4l-3-6h-8l-3 6H38l-3-6h-8z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='51' r='9' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='72' font-size='70' text-anchor='middle'%3E%F0%9F%93%B8%3C/text%3E%3C/svg%3E">
+
+<title>SSRP Editor SA:MP - by piann120</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  /* ============================================================
+     GLOBAL — 100dvh VIEWPORT LOCK
+     ============================================================ */
+  * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+  html, body {
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+  body {
+    background: #07090d;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: #e2e8f0;
+    -webkit-touch-callout: none;
+    text-rendering: optimizeLegibility;
+    background-image:
+      radial-gradient(1200px 600px at 10% -10%, rgba(139, 92, 246, 0.15), transparent 60%),
+      radial-gradient(1000px 500px at 90% 110%, rgba(99, 102, 241, 0.14), transparent 60%),
+      radial-gradient(700px 400px at 50% 50%, rgba(168, 85, 247, 0.06), transparent 70%);
+    background-attachment: fixed;
+  }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+  ::-webkit-scrollbar-thumb { background: rgba(167,139,250,0.5); border-radius: 4px; }
+
+  .scroll-smooth-ios {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    overscroll-behavior: contain;
+  }
+
+  /* ============================================================
+     LIQUID GLASS MATERIAL
+     ============================================================ */
+  .glass {
+    background: rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.35),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.15),
+      0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  /* ============================================================
+     RANGE SLIDER
+     ============================================================ */
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    background: transparent; height: 28px; width: 100%;
+    touch-action: pan-y;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 1px rgba(0,0,0,0.3);
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    background: linear-gradient(180deg, #ffffff, #d8d8ff);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 50%;
+    margin-top: -9px;
+    box-shadow:
+      0 2px 8px rgba(0,0,0,0.4),
+      0 0 0 1px rgba(139,92,246,0.3),
+      0 0 12px rgba(167,139,250,0.6);
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+  }
+  input[type="range"]::-webkit-slider-thumb:active {
+    transform: scale(1.2);
+    box-shadow:
+      0 2px 10px rgba(0,0,0,0.5),
+      0 0 0 1px rgba(139,92,246,0.5),
+      0 0 20px rgba(167,139,250,0.9);
+  }
+  input[type="range"]::-moz-range-track {
+    height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 6px;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 22px; height: 22px;
+    background: linear-gradient(180deg, #ffffff, #d8d8ff);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4), 0 0 12px rgba(167,139,250,0.6);
+  }
+
+  /* ============================================================
+     LIQUID GLASS HEADER
+     ============================================================ */
+  .glass-header-mobile {
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(20, 22, 30, 0.55);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.15),
+      0 4px 20px rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+    width: 100%;
+    z-index: 45;
+    will-change: transform;
+  }
+  .glass-header-desktop {
+    display: none;
+    padding: 12px 14px;
+    align-items: center;
+    gap: 8px;
+    background: rgba(20, 22, 30, 0.55);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.15),
+      0 4px 20px rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+  }
+
+  /* APP LOGO */
+  .app-logo {
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #a78bfa, #6366f1);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,0.5),
+      0 4px 14px rgba(139,92,246,0.5);
+    position: relative;
+  }
+  .app-logo::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: 9px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.25), transparent 50%);
+    pointer-events: none;
+  }
+  .app-logo svg { width: 20px; height: 20px; display: block; position: relative; z-index: 1; }
+  .app-logo-sm {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #a78bfa, #6366f1);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,0.5),
+      0 3px 10px rgba(139,92,246,0.5);
+    position: relative;
+  }
+  .app-logo-sm::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: 7px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.25), transparent 50%);
+    pointer-events: none;
+  }
+  .app-logo-sm svg { width: 17px; height: 17px; display: block; position: relative; z-index: 1; }
+
+  /* HEADER BUTTONS */
+  .glass-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 0 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.35),
+      0 3px 10px rgba(0, 0, 0, 0.3);
+    color: #e2e8f0;
+    font-weight: 700;
+    font-size: 11px;
+    cursor: pointer;
+    flex-shrink: 0;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+  }
+  .glass-btn svg { width: 14px; height: 14px; }
+  .glass-btn:active {
+    transform: translate3d(0, 0, 0) scale(0.93);
+    background: rgba(255, 255, 255, 0.16);
+  }
+  .glass-btn-discord {
+    background: linear-gradient(180deg, rgba(88,101,242,0.9), rgba(71,82,196,0.85));
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #fff;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.4),
+      0 4px 14px rgba(88,101,242,0.45);
+  }
+  .glass-btn-primary {
+    background: linear-gradient(180deg, rgba(139,92,246,0.95), rgba(99,102,241,0.9));
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.45),
+      0 5px 16px rgba(139,92,246,0.5);
+  }
+
+  /* ============================================================
+     MAIN APP GRID — 100dvh FIXED LAYOUT
+     ============================================================ */
+  .app-grid {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    max-height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ============ PREVIEW COLUMN (FIXED di atas mobile / kanan desktop) ============ */
+  .preview-col {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: rgba(7, 9, 13, 0.5);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    z-index: 30;
+    padding: 6px 0 6px;
+  }
+
+  /* Canvas wrapper — checkerboard HANYA seukuran canvas, tidak melebar */
+  .canvas-wrap {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  /* Shell checkerboard — hanya pas di area canvas */
+  .canvas-shell {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      repeating-conic-gradient(rgba(255,255,255,0.05) 0% 25%, transparent 0% 50%) 50% / 16px 16px,
+      rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    padding: 4px;
+    max-width: 100%;
+    max-height: 100%;
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,0.15),
+      0 6px 20px rgba(0,0,0,0.35);
+  }
+
+  #previewCanvas {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 36dvh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(255,255,255,0.1);
+    touch-action: none; cursor: grab;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+  }
+  #previewCanvas:active { cursor: grabbing; }
+
+  /* ============ CONTROL COLUMN (SCROLLABLE AREA) ============ */
+  .control-col {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: rgba(11, 13, 18, 0.35);
+  }
+
+  .tab-dock-wrap {
+    position: relative;
+    padding: 8px 10px 6px;
+    z-index: 35;
+    background: rgba(7, 9, 13, 0.55);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    flex-shrink: 0;
+  }
+
+  #tabContent {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 10px 12px 20px;
+    scroll-behavior: smooth;
+  }
+
+  /* ============================================================
+     FLOATING LIQUID GLASS CAPSULE TAB BAR
+     ============================================================ */
+  .tab-dock {
+    position: relative;
+    display: flex;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(22px) saturate(190%);
+    backdrop-filter: blur(22px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.4),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.18),
+      0 10px 30px rgba(0, 0, 0, 0.45);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-x;
+    will-change: transform;
+  }
+  .tab-dock::-webkit-scrollbar { display: none; }
+
+  .tab-dock-indicator {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    height: calc(100% - 10px);
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(167,139,250,0.5));
+    -webkit-backdrop-filter: blur(14px) saturate(200%);
+    backdrop-filter: blur(14px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.7),
+      inset 0 -1px 1px rgba(139,92,246,0.4),
+      0 4px 14px rgba(139,92,246,0.5);
+    transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1),
+                width 0.4s cubic-bezier(0.34, 1.4, 0.64, 1);
+    will-change: transform, width;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .tab-btn {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    min-width: 74px;
+    padding: 9px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border-radius: 999px;
+    background: transparent;
+    border: none;
+    color: #b8bcd0;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .tab-btn svg { width: 16px; height: 16px; }
+  .tab-btn.active {
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(139,92,246,0.8);
+  }
+  .tab-btn:active {
+    transform: translate3d(0, 0, 0) scale(0.92);
+  }
+
+  .tab-pane {
+    will-change: transform, opacity;
+    transform: translate3d(0, 0, 0);
+    animation: paneIn 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  @keyframes paneIn {
+    from { opacity: 0; transform: translate3d(0, 10px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  /* ============================================================
+     LIQUID GLASS SECTION CARDS
+     ============================================================ */
+  .sec {
+    background: rgba(255, 255, 255, 0.055);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 13px;
+    margin-bottom: 10px;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.18),
+      0 4px 16px rgba(0, 0, 0, 0.28);
+  }
+  .sec h4 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sec h4 svg {
+    width: 13px; height: 13px;
+    color: #c4b5fd;
+    filter: drop-shadow(0 1px 3px rgba(167,139,250,0.7));
+  }
+
+  /* ============================================================
+     LIQUID GLASS BUTTONS
+     ============================================================ */
+  .btn-primary, .btn-sec, .btn-danger, .btn-import, .chat-btn,
+  .modal-close-btn, .credit-btn, .sample-btn, .guide-ok-btn {
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .btn-primary {
+    background: linear-gradient(180deg, rgba(139,92,246,0.95), rgba(99,102,241,0.9));
+    color: #fff; font-weight: 700; border-radius: 12px;
+    padding: 12px; font-size: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.5),
+      0 8px 22px rgba(139,92,246,0.45);
+    position: relative;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 1px; left: 1px; right: 1px; height: 45%;
+    border-radius: 11px 11px 40% 40% / 11px 11px 12px 12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.28), transparent);
+    pointer-events: none;
+  }
+  .btn-primary > * { position: relative; z-index: 1; }
+  .btn-primary:active {
+    transform: translate3d(0, 0, 0) scale(0.96);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.5), 0 4px 10px rgba(139,92,246,0.4);
+  }
+
+  .btn-sec {
+    background: rgba(255, 255, 255, 0.09);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.3),
+      0 3px 10px rgba(0, 0, 0, 0.28);
+    color: #e2e8f0;
+    border-radius: 12px;
+    padding: 10px; font-size: 13px; font-weight: 600;
+    min-height: 44px;
+  }
+  .btn-sec:active {
+    transform: translate3d(0, 0, 0) scale(0.96);
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .btn-danger {
+    background: rgba(220, 38, 38, 0.16);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 3px 10px rgba(127,29,29,0.4);
+    color: #fecaca;
+    border-radius: 12px;
+    padding: 10px; font-size: 13px; font-weight: 600;
+  }
+  .btn-danger:active {
+    transform: translate3d(0, 0, 0) scale(0.96);
+    background: rgba(220, 38, 38, 0.25);
+  }
+
+  .sample-btn {
+    background: linear-gradient(180deg, rgba(14,165,233,0.95), rgba(2,132,199,0.9));
+    color: #fff; font-weight: 700; border-radius: 12px;
+    padding: 11px 14px; font-size: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    cursor: pointer; min-height: 44px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.45),
+      0 6px 16px rgba(14,165,233,0.4);
+    width: 100%;
+    position: relative;
+  }
+  .sample-btn::before {
+    content: '';
+    position: absolute;
+    top: 1px; left: 1px; right: 1px; height: 45%;
+    border-radius: 11px 11px 40% 40% / 11px 11px 12px 12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.25), transparent);
+    pointer-events: none;
+  }
+  .sample-btn > * { position: relative; z-index: 1; }
+  .sample-btn:active {
+    transform: translate3d(0, 0, 0) scale(0.96);
+  }
+  .sample-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  select, textarea, input[type="text"], input[type="number"] {
+    background: rgba(255, 255, 255, 0.06);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+    backdrop-filter: blur(10px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    color: #e2e8f0;
+    font-size: 13px;
+    padding: 10px;
+    width: 100%;
+    min-height: 44px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+    transition: border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+                background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  select:focus, textarea:focus, input:focus {
+    outline: none;
+    border-color: rgba(167, 139, 250, 0.7);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow:
+      inset 0 1px 2px rgba(0,0,0,0.15),
+      0 0 0 3px rgba(139, 92, 246, 0.25);
+  }
+  input[type="file"] { font-size: 12px; color: #94a3b8; }
+  input[type="file"]::file-selector-button {
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #c4b5fd;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    padding: 8px 14px; font-size: 12px; font-weight: 600;
+    cursor: pointer; margin-right: 8px;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.3);
+  }
+  input[type="file"]::file-selector-button:active { transform: scale(0.95); }
+  input[type="checkbox"] {
+    accent-color: #8b5cf6; width: 20px; height: 20px; cursor: pointer;
+  }
+
+  /* ============================================================
+     PRESET CAROUSEL
+     ============================================================ */
+  .preset-carousel-wrap { position: relative; margin: -4px -4px 0; padding: 4px; }
+  .preset-carousel {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 6px 4px 12px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    touch-action: pan-x;
+    cursor: grab;
+  }
+  .preset-carousel::-webkit-scrollbar { display: none; }
+  .preset-carousel.dragging { cursor: grabbing; }
+  .preset-card {
+    flex: 0 0 92px;
+    scroll-snap-align: start;
+    background: rgba(255, 255, 255, 0.07);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    padding: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+                border-color 0.24s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.24s cubic-bezier(0.4, 0, 0.2, 1),
+                background-color 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.22),
+      0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  .preset-card:active { transform: translate3d(0, 0, 0) scale(0.92); }
+  .preset-card.active {
+    border-color: rgba(167, 139, 250, 0.9);
+    background: rgba(167, 139, 250, 0.15);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.35),
+      0 0 0 2px rgba(167, 139, 250, 0.35),
+      0 6px 20px rgba(139, 92, 246, 0.5);
+  }
+  .preset-thumb {
+    width: 100%; aspect-ratio: 1 / 1;
+    background: rgba(30, 33, 48, 0.8);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 5px;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+  }
+  .preset-thumb canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .preset-name {
+    font-size: 10px; font-weight: 700; color: #cbd5e1;
+    line-height: 1.2; padding: 2px 0;
+  }
+  .preset-card.active .preset-name { color: #ffffff; text-shadow: 0 1px 3px rgba(139,92,246,0.7); }
+
+  /* ============================================================
+     TOAST
+     ============================================================ */
+  .toast {
+    position: fixed; bottom: 20px; left: 50%;
+    transform: translate3d(-50%, 100px, 0);
+    background: rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+    padding: 10px 18px; border-radius: 999px;
+    font-size: 12px; font-weight: 700;
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,0.35),
+      0 10px 30px rgba(0,0,0,0.5);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 100; pointer-events: none;
+    will-change: transform;
+    opacity: 0;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .toast.show { transform: translate3d(-50%, 0, 0); opacity: 1; }
+  .toast svg { width: 14px; height: 14px; }
+
+  /* ============================================================
+     IMPORT BUTTON
+     ============================================================ */
+  .btn-import {
+    background: linear-gradient(180deg, rgba(16,185,129,0.95), rgba(5,150,105,0.9));
+    color: #fff; font-weight: 700; border-radius: 14px;
+    padding: 14px; font-size: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.45),
+      0 8px 22px rgba(16,185,129,0.45);
+    min-height: 52px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    position: relative;
+  }
+  .btn-import::before {
+    content: '';
+    position: absolute;
+    top: 1px; left: 1px; right: 1px; height: 45%;
+    border-radius: 13px 13px 40% 40% / 13px 13px 12px 12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.28), transparent);
+    pointer-events: none;
+  }
+  .btn-import > * { position: relative; z-index: 1; }
+  .btn-import svg { width: 18px; height: 18px; }
+  .btn-import:active {
+    transform: translate3d(0, 0, 0) scale(0.96);
+  }
+
+  /* ============================================================
+     MODAL
+     ============================================================ */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    z-index: 200;
+    display: flex;
+    align-items: center; justify-content: center;
+    padding: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity;
+  }
+  .modal-overlay.show { opacity: 1; visibility: visible; }
+  .modal-content {
+    background: rgba(20, 22, 32, 0.75);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    backdrop-filter: blur(28px) saturate(190%);
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    overflow: hidden;
+    transform: translate3d(0, 20px, 0) scale(0.98);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, opacity;
+    box-shadow:
+      inset 0 1px 2px rgba(255,255,255,0.3),
+      0 30px 80px rgba(0,0,0,0.7);
+  }
+  .modal-overlay.show .modal-content {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  @media (min-width: 640px) {
+    .modal-overlay { padding: 20px; }
+    .modal-content {
+      width: 100%; max-width: 680px;
+      height: 90vh; max-height: 800px;
+      border-radius: 20px;
+    }
+  }
+  .modal-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    flex-shrink: 0;
+  }
+  .modal-title {
+    font-weight: 800; font-size: 14px;
+    color: #e2e8f0; flex: 1;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  }
+  .modal-body {
+    flex: 1; overflow: hidden;
+    display: flex; flex-direction: column;
+    padding: 12px;
+    gap: 10px;
+    min-height: 0;
+  }
+  .modal-search-row { display: flex; gap: 8px; flex-shrink: 0; }
+  .search-icon-wrap { position: relative; flex: 1; }
+  .search-icon-wrap input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 10px 12px 10px 38px;
+    font-size: 14px;
+    min-height: 46px;
+    border-radius: 12px;
+    color: #e2e8f0;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);
+  }
+  .search-icon-wrap svg {
+    position: absolute; left: 12px; top: 50%;
+    transform: translateY(-50%);
+    color: #a78bfa; font-size: 14px;
+    pointer-events: none;
+    width: 15px; height: 15px;
+  }
+  .modal-filter-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.06);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .modal-filter-row label {
+    font-size: 12px; color: #cbd5e1;
+    display: flex; align-items: center; gap: 6px;
+    cursor: pointer;
+  }
+  .modal-list {
+    flex: 1;
+    overflow-y: auto;
+    background: rgba(15, 18, 25, 0.5);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    min-height: 0;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .chat-row {
+    display: flex; align-items: flex-start;
+    padding: 9px 11px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    gap: 6px;
+    transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .chat-row:last-child { border-bottom: none; }
+  .chat-row.picked {
+    background: rgba(16, 185, 129, 0.12);
+    opacity: 0.55;
+  }
+  .chat-row-text {
+    flex: 1;
+    font-size: 12px;
+    line-height: 1.4;
+    word-break: break-word;
+    padding-top: 2px;
+  }
+  .chat-row-btns { display: flex; gap: 4px; flex-shrink: 0; }
+  .chat-btn {
+    padding: 6px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    min-width: 46px;
+    text-align: center;
+    line-height: 1.1;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.25);
+  }
+  .chat-btn:active { transform: translate3d(0, 0, 0) scale(0.9); }
+  .chat-btn-top { background: rgba(59, 130, 246, 0.35); color: #bfdbfe; }
+  .chat-btn-bot { background: rgba(99, 102, 241, 0.35); color: #c7d2fe; }
+  .chat-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .chat-btn-check { background: rgba(16, 185, 129, 0.4); color: #d1fae5; min-width: 46px; }
+  .chat-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: #94a3b8;
+    font-size: 13px;
+  }
+  .chat-empty svg {
+    width: 36px; height: 36px; margin-bottom: 12px;
+    display: block; opacity: 0.5;
+    margin-left: auto; margin-right: auto;
+  }
+  .modal-footer {
+    padding: 12px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    display: flex; align-items: center; gap: 10px;
+    flex-shrink: 0;
+  }
+  .modal-stats { flex: 1; font-size: 11px; color: #94a3b8; }
+  .modal-close-btn {
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.3);
+    color: #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 44px;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .modal-close-btn svg { width: 14px; height: 14px; }
+  .modal-close-btn:active { transform: translate3d(0,0,0) scale(0.95); }
+
+  /* ============================================================
+     CREDIT CARD
+     ============================================================ */
+  .credit-card {
+    background: rgba(255, 255, 255, 0.06);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+    margin-top: 8px;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.25),
+      0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .credit-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #e2e8f0;
+    letter-spacing: 0.3px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .credit-title .brand {
+    background: linear-gradient(90deg, #c4b5fd, #a78bfa, #818cf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+    filter: drop-shadow(0 1px 4px rgba(167,139,250,0.5));
+  }
+  .credit-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .credit-btn {
+    display: flex; align-items: center; justify-content: center;
+    gap: 6px;
+    padding: 11px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    min-height: 44px;
+    border: 1px solid rgba(255,255,255,0.22);
+    cursor: pointer;
+    position: relative;
+  }
+  .credit-btn svg { width: 14px; height: 14px; }
+  .credit-btn-discord {
+    background: linear-gradient(180deg, rgba(88,101,242,0.95), rgba(71,82,196,0.9));
+    color: #fff;
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,0.4),
+      0 6px 16px rgba(88,101,242,0.45);
+  }
+  .credit-btn-discord:active {
+    transform: translate3d(0, 0, 0) scale(0.95);
+    background: linear-gradient(180deg, rgba(71,82,196,0.95), rgba(55,65,170,0.9));
+  }
+  .credit-btn-creator {
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: #e2e8f0;
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,0.3),
+      0 4px 12px rgba(0,0,0,0.3);
+  }
+  .credit-btn-creator:active {
+    transform: translate3d(0, 0, 0) scale(0.95);
+    background: rgba(255,255,255,0.16);
+  }
+
+  /* ============================================================
+     GUIDE MODAL
+     ============================================================ */
+  .guide-modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.8);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    z-index: 250;
+    display: flex;
+    align-items: center; justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity;
+  }
+  .guide-modal-overlay.show { opacity: 1; visibility: visible; }
+  .guide-modal {
+    background: rgba(20, 22, 32, 0.7);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 22px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    box-shadow:
+      inset 0 1px 2px rgba(255,255,255,0.35),
+      0 30px 80px rgba(0,0,0,0.75);
+    transform: translate3d(0, 24px, 0) scale(0.96);
+    opacity: 0;
+    transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+                opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, opacity;
+  }
+  .guide-modal-overlay.show .guide-modal {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  .guide-header {
+    padding: 18px 20px 14px;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 22px 22px 0 0;
+  }
+  .guide-header-icon {
+    width: 38px; height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #a78bfa, #6366f1);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,0.5),
+      0 5px 16px rgba(139,92,246,0.55);
+    flex-shrink: 0;
+    position: relative;
+  }
+  .guide-header-icon::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: 11px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.3), transparent 50%);
+    pointer-events: none;
+  }
+  .guide-header-icon svg { width: 20px; height: 20px; position: relative; z-index: 1; }
+  .guide-title {
+    font-size: 15px; font-weight: 800;
+    color: #fff; line-height: 1.2;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  }
+  .guide-subtitle {
+    font-size: 10px; color: #cbd5e1; margin-top: 2px;
+  }
+  .guide-close {
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.3);
+    color: #e2e8f0;
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .guide-close svg { width: 12px; height: 12px; }
+  .guide-close:active { transform: scale(0.9); background: rgba(255,255,255,0.18); }
+  .guide-body { padding: 16px 20px 8px; }
+  .guide-step {
+    display: flex; gap: 12px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.15);
+  }
+  .guide-step:active { transform: translate3d(0, 0, 0) scale(0.98); }
+  .guide-step-num {
+    width: 34px; height: 34px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px;
+    color: #fff; flex-shrink: 0;
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,0.5),
+      0 4px 12px rgba(0,0,0,0.4);
+    position: relative;
+  }
+  .guide-step-num::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: 11px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.3), transparent 50%);
+    pointer-events: none;
+  }
+  .guide-step-num > * { position: relative; z-index: 1; }
+  .guide-step-num.s1 { background: linear-gradient(135deg, #a78bfa, #6366f1); }
+  .guide-step-num.s2 { background: linear-gradient(135deg, #f472b6, #db2777); }
+  .guide-step-num.s3 { background: linear-gradient(135deg, #34d399, #059669); }
+  .guide-step-num.s4 { background: linear-gradient(135deg, #fbbf24, #d97706); }
+  .guide-step-content { flex: 1; min-width: 0; }
+  .guide-step-title {
+    font-size: 13px; font-weight: 700;
+    color: #fff; margin-bottom: 4px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .guide-step-title svg { width: 12px; height: 12px; color: #c4b5fd; }
+  .guide-step-desc {
+    font-size: 11px; color: #cbd5e1; line-height: 1.5;
+  }
+  .guide-step-desc code {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1px 5px;
+    border-radius: 5px;
+    color: #c4b5fd;
+    font-size: 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .guide-footer {
+    padding: 12px 20px 20px;
+    display: flex; gap: 8px;
+  }
+  .guide-ok-btn {
+    flex: 1;
+    background: linear-gradient(180deg, rgba(139,92,246,0.95), rgba(99,102,241,0.9));
+    color: #fff; font-weight: 700; font-size: 13px;
+    padding: 12px; border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer; min-height: 44px;
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,0.5),
+      0 8px 22px rgba(139,92,246,0.45);
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    position: relative;
+  }
+  .guide-ok-btn::before {
+    content: '';
+    position: absolute;
+    top: 1px; left: 1px; right: 1px; height: 45%;
+    border-radius: 13px 13px 40% 40% / 13px 13px 12px 12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.28), transparent);
+    pointer-events: none;
+  }
+  .guide-ok-btn > * { position: relative; z-index: 1; }
+  .guide-ok-btn svg { width: 14px; height: 14px; }
+  .guide-ok-btn:active { transform: translate3d(0, 0, 0) scale(0.96); }
+
+  /* ============================================================
+     MOBILE LAYOUT (default) — Preview FIXED di atas, canvas full width
+     ============================================================ */
+  .preview-col {
+    height: auto;
+    min-height: 0;
+    max-height: 46dvh;
+  }
+  #previewCanvas {
+    max-height: 36dvh;
+  }
+  @media (max-width: 480px) {
+    #previewCanvas { max-height: 34dvh; }
+  }
+  @media (max-width: 380px) {
+    #previewCanvas { max-height: 30dvh; }
+  }
+
+  .preview-hint {
+    flex-shrink: 0;
+    font-size: 10px;
+    color: #94a3b8;
+    text-align: center;
+    padding: 4px 8px 0;
+    line-height: 1.3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  /* ============================================================
+     DESKTOP LAYOUT — 2 columns, preview fixed kanan, control kiri scroll
+     ============================================================ */
+  @media (min-width: 1024px) {
+    .glass-header-desktop { display: flex; }
+    .glass-header-mobile { display: none; }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+    }
+
+    .preview-col {
+      grid-column: 2;
+      grid-row: 1;
+      height: 100dvh;
+      max-height: 100dvh;
+      min-height: 0;
+      padding: 16px;
+      border-bottom: none;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .control-col {
+      grid-column: 1;
+      grid-row: 1;
+      height: 100dvh;
+      max-height: 100dvh;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #previewCanvas {
+      max-height: calc(100dvh - 140px);
+      width: auto;
+      max-width: 100%;
+    }
+
+    .canvas-wrap {
+      padding: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+  <span id="toastMsg">Draft tersimpan</span>
+</div>
+
+<div class="app-grid">
+
+  <!-- ============================================================
+       PREVIEW COLUMN (FIXED di atas mobile / kanan desktop)
+       ============================================================ -->
+  <div class="preview-col">
+
+    <!-- MOBILE HEADER -->
+    <div class="glass-header-mobile lg:hidden" style="margin: -6px -0 6px; padding: 8px 12px;">
+      <div class="app-logo-sm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 7l-7 5 7 5V7z" fill="#ffffff"/>
+          <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+        </svg>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="text-sm font-bold leading-tight" style="color: #fff; text-shadow: 0 1px 4px rgba(139,92,246,0.6);">SSRP Editor</div>
+        <div class="text-[9px] text-gray-400 leading-tight">GTA SA:MP Studio</div>
+      </div>
+      <button id="helpBtnMobile" class="glass-btn" title="Panduan Cepat" aria-label="Panduan Cepat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </button>
+      <a href="https://discord.gg/crZxkgzNjD" target="_blank" rel="noopener noreferrer"
+         class="glass-btn glass-btn-discord" title="Join Discord Community">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+      </a>
+      <button id="downloadBtnMobile" class="glass-btn glass-btn-primary" title="Download PNG">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>PNG</span>
+      </button>
+    </div>
+
+    <!-- DESKTOP HEADER -->
+    <div class="glass-header-desktop" style="margin: -16px -16px 12px; padding: 12px 14px;">
+      <div class="app-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 7l-7 5 7 5V7z" fill="#ffffff"/>
+          <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+        </svg>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="text-sm font-bold leading-tight" style="color: #fff; text-shadow: 0 1px 4px rgba(139,92,246,0.6);">SSRP Editor</div>
+        <div class="text-[10px] text-gray-400 leading-tight">GTA SA:MP Screenshot Studio</div>
+      </div>
+      <button id="helpBtnDesktop" class="glass-btn" title="Panduan Cepat" aria-label="Panduan Cepat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <span>Tanya</span>
+      </button>
+      <a href="https://discord.gg/crZxkgzNjD" target="_blank" rel="noopener noreferrer"
+         class="glass-btn glass-btn-discord" title="Join Discord Community">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+        <span>Discord</span>
+      </a>
+    </div>
+
+    <!-- CANVAS WRAPPER — checkerboard shell hanya seukuran canvas -->
+    <div class="canvas-wrap w-full flex-1 lg:w-full lg:h-full flex items-center justify-center">
+      <div class="canvas-shell">
+        <canvas id="previewCanvas"></canvas>
+      </div>
+    </div>
+
+    <!-- HINT -->
+    <div class="preview-hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:11px;height:11px;display:inline-block;vertical-align:middle;margin-right:3px;"><path d="M18 11V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1"/><path d="M22 12h-6"/><path d="M18 9l3 3-3 3"/></svg>
+      Drag teks / overlay di kanvas untuk menggeser
+    </div>
+
+  </div>
+
+  <!-- ============================================================
+       CONTROL COLUMN (SCROLLABLE AREA)
+       ============================================================ -->
+  <div class="control-col">
+
+    <!-- TAB DOCK -->
+    <div class="tab-dock-wrap">
+      <div class="tab-dock" id="tabDock">
+        <div class="tab-dock-indicator" id="tabIndicator"></div>
+        <button data-tab="1" class="tab-btn active" data-tab-index="0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Foto & Res</span>
+        </button>
+        <button data-tab="2" class="tab-btn" data-tab-index="1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          <span>Efek Warna</span>
+        </button>
+        <button data-tab="3" class="tab-btn" data-tab-index="2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Chatlog</span>
+        </button>
+        <button data-tab="4" class="tab-btn" data-tab-index="3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="0.5" fill="currentColor"/><circle cx="17.5" cy="10.5" r="0.5" fill="currentColor"/><circle cx="8.5" cy="7.5" r="0.5" fill="currentColor"/><circle cx="6.5" cy="12.5" r="0.5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          <span>Gaya & Save</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SCROLLABLE CONTENT -->
+    <div id="tabContent">
+
+      <!-- TAB 1 -->
+      <div id="pane-1" class="tab-pane space-y-2">
+        <div class="sec">
+          <h4>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            Resolusi Kanvas
+          </h4>
+          <select id="resolutionSelect">
+            <option value="800x600">800 × 600 (Forum RP Klasik)</option>
+            <option value="1024x768">1024 × 768 (4:3 HQ)</option>
+            <option value="1280x720" selected>1280 × 720 (16:9 HD)</option>
+            <option value="1920x1080">1920 × 1080 (Full HD)</option>
+            <option value="1080x1080">1080 × 1080 (Square)</option>
+            <option value="1080x1350">1080 × 1350 (Portrait 4:5)</option>
+            <option value="original">Original (dari foto utama)</option>
+            <option value="custom">Custom (manual)</option>
+          </select>
+          <div id="customSizeRow" class="hidden mt-2 grid grid-cols-2 gap-2">
+            <input type="number" id="customW" placeholder="Lebar" min="100" max="4000" value="1280">
+            <input type="number" id="customH" placeholder="Tinggi" min="100" max="4000" value="720">
+          </div>
+          <button id="applyCustomSize" class="btn-sec w-full mt-2 hidden">
+            Terapkan Ukuran Custom
+          </button>
+        </div>
+
+        <div class="sec">
+          <h4>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Foto Utama (Background)
+          </h4>
+          <input type="file" id="uploadMain" accept="image/jpeg,image/png">
+          <button id="useSampleBtn" class="sample-btn mt-2" title="Muat ulang gambar sampel kota">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span>Gunakan Foto Sampel</span>
+          </button>
+          <div class="mt-3 space-y-2">
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Zoom</span><span id="zoomVal">100%</span></div>
+              <input type="range" id="zoomMain" min="0.2" max="4" step="0.01" value="1">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Pan X</span><span id="panXVal">0</span></div>
+              <input type="range" id="panX" min="-800" max="800" step="1" value="0">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Pan Y</span><span id="panYVal">0</span></div>
+              <input type="range" id="panY" min="-800" max="800" step="1" value="0">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="fitCoverBtn" class="btn-sec">Fit / Cover</button>
+              <button id="resetMainBtn" class="btn-sec">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h4>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Foto Overlay (Layer 2)
+          </h4>
+          <input type="file" id="uploadOverlay" accept="image/jpeg,image/png">
+          <button id="removeOverlayBtn" class="btn-danger w-full mt-2">
+            Hapus Overlay
+          </button>
+          <div class="mt-3 space-y-2">
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Opacity</span><span id="ovOpacityVal">100%</span></div>
+              <input type="range" id="ovOpacity" min="0" max="1" step="0.01" value="1">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Scale</span><span id="ovScaleVal">100%</span></div>
+              <input type="range" id="ovScale" min="0.1" max="3" step="0.01" value="1">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Posisi X</span><span id="ovXVal">0</span></div>
+              <input type="range" id="ovX" min="-1000" max="1000" step="1" value="0">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Posisi Y</span><span id="ovYVal">0</span></div>
+              <input type="range" id="ovY" min="-1000" max="1000" step="1" value="0">
+            </div>
+            <div>
+              <label class="text-xs text-gray-400 block mb-1">Bentuk</label>
+              <select id="ovShape">
+                <option value="rect">Kotak (border putih)</option>
+                <option value="rect-noborder">Kotak (tanpa border)</option>
+                <option value="circle">Lingkaran</option>
+                <option value="split-left">Split Screen (Kiri)</option>
+                <option value="split-right">Split Screen (Kanan)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: EFEK -->
+      <div id="pane-2" class="tab-pane hidden space-y-2">
+        <div class="sec">
+          <h4>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Preset Efek Warna <span class="text-[9px] text-gray-400 font-normal normal-case ml-auto">← Geser →</span>
+          </h4>
+          <div class="preset-carousel-wrap">
+            <div class="preset-carousel" id="presetGrid"></div>
+          </div>
+          <div class="text-[10px] text-gray-400 mt-1 text-center" id="presetHint">
+            Geser kartu ke kiri/kanan, tap untuk terapkan
+          </div>
+        </div>
+
+        <div class="sec">
+          <h4>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
+            Atur Manual (Detail)
+          </h4>
+          <div class="space-y-2">
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Grayscale / Hitam Putih</span><span id="grayVal">0%</span></div>
+              <input type="range" id="grayscale" min="0" max="1" step="0.01" value="0">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Sepia (Jadul)</span><span id="sepiaVal">0%</span></div>
+              <input type="range" id="sepia" min="0" max="1" step="0.01" value="0">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Brightness</span><span id="brightVal">100%</span></div>
+              <input type="range" id="brightness" min="0.2" max="2" step="0.01" value="1">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Contrast</span><span id="contrastVal">100%</span></div>
+              <input type="range" id="contrast" min="0.2" max="2.5" step="0.01" value="1">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Saturation</span><span id="satVal">100%</span></div>
+              <input type="range" id="saturation" min="0" max="2" step="0.01" value="1">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Blur</span><span id="blurVal">0px</span></div>
+              <input type="range" id="blur" min="0" max="10" step="0.1" value="0">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Dark Overlay / Vignette</span><span id="vignetteVal">0%</span></div>
+              <input type="range" id="vignette" min="0" max="1" step="0.01" value="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h4>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+            Cinematic Letterbox
+          </h4>
+          <div>
+            <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Cinematic Bars</span><span id="cineBarsVal">0%</span></div>
+            <input type="range" id="cineBars" min="0" max="0.25" step="0.005" value="0">
+          </div>
+          <div class="text-[10px] text-gray-500 mt-2">Garis hitam atas & bawah ala film (0% = nonaktif, max 25% tinggi)</div>
+        </div>
+
+        <button id="resetFiltersBtn" class="btn-sec w-full">
+          Reset Semua Efek
+        </button>
+      </div>
+
+      <!-- TAB 3: CHATLOG -->
+      <div id="pane-3" class="tab-pane hidden space-y-2">
+        <button id="importChatlogBtn" class="btn-import w-full">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="18" x2="12" y2="12"/>
+            <line x1="9" y1="15" x2="15" y2="15"/>
+          </svg>
+          <span>Import File chatlog.txt</span>
+        </button>
+        <input type="file" id="chatlogFileInput" accept=".txt,.log,text/plain" style="display:none;">
+
+        <div class="sec">
+          <h4>Top Chatlog (Posisi Atas)</h4>
+          <textarea id="topChat" rows="4" placeholder="[21:15:30] * Andi_Wijaya mengambil senjata&#10;[21:15:32] (( Budi: halo semua ))&#10;[21:15:35] {FFFF00}Andi_Wijaya shouts: PERGI!!&#10;[21:15:40] * Budi_Santoso whispers: diam...&#10;[21:15:45] (( Sistem: Server restart 5 menit lagi ))"></textarea>
+        </div>
+        <div class="sec">
+          <h4>Bottom Chatlog (Posisi Bawah)</h4>
+          <textarea id="bottomChat" rows="4" placeholder="[21:16:00] * Andi_Wijaya memasang body armor&#10;[21:16:05] Andi_Wijaya shouts: SIAP TEMPUR!!&#10;[21:16:10] (( Budi: siap komandan ))&#10;[21:16:15] * Budi_Santoso whispers: hati-hati di jalan..."></textarea>
+        </div>
+        <div class="sec space-y-2">
+          <label class="flex items-center gap-2 text-sm">
+            <input type="checkbox" id="removeTimestamp" checked>
+            <span>Hapus Timestamp <span class="text-gray-500">([21:15:30])</span></span>
+          </label>
+          <label class="flex items-center gap-2 text-sm">
+            <input type="checkbox" id="autoCleanChat">
+            <span>Auto-Clean <span class="text-gray-500">(hapus iklan/INFO/AdmCmd)</span></span>
+          </label>
+        </div>
+
+        <div class="sec">
+          <h4>Batas Lebar Teks (Auto-Wrap)</h4>
+          <div>
+            <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Max Width</span><span id="maxWidthVal">Off</span></div>
+            <input type="range" id="maxWidth" min="0" max="1000" step="10" value="0">
+          </div>
+          <div class="text-[10px] text-gray-500 mt-2">Baris yang melebihi batas akan otomatis turun ke baris baru. 0 = Off (tanpa batas).</div>
+        </div>
+
+        <div class="sec text-[11px] text-gray-400 leading-relaxed">
+          <div class="font-semibold text-gray-200 mb-1">Pewarnaan Otomatis SA:MP:</div>
+          <div class="space-y-1">
+            <div><span class="inline-block w-2 h-2 rounded-full bg-[#C2A2DA] mr-1"></span>Diawali <code class="text-gray-300">*</code> → ungu/pink (<code>/me</code>)</div>
+            <div><span class="inline-block w-2 h-2 rounded-full bg-[#9ACD32] mr-1"></span>Diakhiri <code class="text-gray-300">*</code> atau <code>((..))</code> → hijau muda (<code>/do</code>)</div>
+            <div><span class="inline-block w-2 h-2 rounded-full bg-[#B4B4B4] mr-1"></span>OOC <code>(( ... ))</code> → abu-abu terang</div>
+            <div><span class="inline-block w-2 h-2 rounded-full bg-[#FFA500] mr-1"></span><code>shouts:</code> → oranye</div>
+            <div><span class="inline-block w-2 h-2 rounded-full bg-[#ADD8E6] mr-1"></span><code>whispers:</code> → biru muda</div>
+            <div><span class="inline-block w-2 h-2 rounded-full bg-[#90EE90] mr-1"></span><code>radio / telepon</code> → hijau terang</div>
+            <div><span class="inline-block w-2 h-2 rounded-full bg-white mr-1"></span>Dialog biasa → putih</div>
+            <div class="pt-1 border-t border-white/10 mt-1">
+              <span class="text-purple-300 font-semibold">Kode Warna Hex:</span> Tulis <code class="text-gray-300">{FFFF00}</code> di chatlog untuk warna custom mulai titik itu.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: GAYA -->
+      <div id="pane-4" class="tab-pane hidden space-y-2">
+        <div class="sec">
+          <h4>Background Hitam Teks</h4>
+          <select id="textBgMode">
+            <option value="none">None (hanya outline)</option>
+            <option value="per-line" selected>Per Line / Tight (strip hitam)</option>
+            <option value="full-block">Full Block (kotak penuh)</option>
+          </select>
+          <div class="mt-3 space-y-2">
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Opacity Background</span><span id="bgOpacityVal">70%</span></div>
+              <input type="range" id="textBgOpacity" min="0" max="1" step="0.01" value="0.7">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Padding</span><span id="bgPaddingVal">4px</span></div>
+              <input type="range" id="textBgPadding" min="0" max="16" step="1" value="4">
+            </div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h4>Ukuran & Jarak Teks</h4>
+          <div class="space-y-2">
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Font Size</span><span id="fontSizeVal">16px</span></div>
+              <input type="range" id="fontSize" min="8" max="48" step="1" value="16">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Line Height</span><span id="lineHeightVal">1.40</span></div>
+              <input type="range" id="lineHeight" min="1" max="2.5" step="0.05" value="1.4">
+            </div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h4>Posisi Teks</h4>
+          <div class="space-y-2">
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Top Chat X</span><span id="topXVal">20</span></div>
+              <input type="range" id="topX" min="-200" max="1920" step="1" value="20">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Top Chat Y</span><span id="topYVal">20</span></div>
+              <input type="range" id="topY" min="-200" max="1080" step="1" value="20">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Bottom Chat X</span><span id="botXVal">20</span></div>
+              <input type="range" id="botX" min="-200" max="1920" step="1" value="20">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Bottom Chat Y</span><span id="botYVal">500</span></div>
+              <input type="range" id="botY" min="-200" max="1080" step="1" value="500">
+            </div>
+            <button id="resetTextPosBtn" class="btn-sec w-full">
+              Reset Posisi Teks
+            </button>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h4>Watermark</h4>
+          <input type="text" id="watermarkText" placeholder="Contoh: @AndiWijaya / JGRP" maxlength="40">
+          <div class="mt-2 grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-xs text-gray-400 block mb-1">Posisi Pojok</label>
+              <select id="watermarkPos">
+                <option value="tl">Kiri Atas</option>
+                <option value="tr">Kanan Atas</option>
+                <option value="bl">Kiri Bawah</option>
+                <option value="br" selected>Kanan Bawah</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-gray-400 block mb-1">Ukuran</label>
+              <select id="watermarkSize">
+                <option value="10">Kecil (10px)</option>
+                <option value="14" selected>Sedang (14px)</option>
+                <option value="20">Besar (20px)</option>
+                <option value="28">Sangat Besar (28px)</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-2">
+            <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Opacity Watermark</span><span id="wmOpacityVal">70%</span></div>
+            <input type="range" id="watermarkOpacity" min="0" max="1" step="0.01" value="0.7">
+          </div>
+        </div>
+
+        <div class="sec">
+          <h4>Export</h4>
+          <button id="downloadBtn" class="btn-primary w-full flex items-center justify-center gap-2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download PNG (Resolusi Penuh)
+          </button>
+          <div class="text-[10px] text-gray-400 mt-2 text-center" id="exportInfo">
+            Output: 1280 × 720 px · PNG
+          </div>
+        </div>
+
+        <button id="clearDraftBtn" class="btn-danger w-full text-xs">
+          Hapus Draft Tersimpan
+        </button>
+
+        <!-- CREDIT CARD -->
+        <div class="credit-card">
+          <div class="credit-title">
+            Created by <span class="brand">piann120</span>
+          </div>
+          <div class="credit-btns">
+            <a href="https://discord.gg/crZxkgzNjD" target="_blank" rel="noopener noreferrer"
+               class="credit-btn credit-btn-discord">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+              <span>Join Community</span>
+            </a>
+            <a href="https://discord.com/users/1254904229034983548" target="_blank" rel="noopener noreferrer"
+               class="credit-btn credit-btn-creator">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Kontak Creator</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ MODAL PENCARIAN CHATLOG ============ -->
+<div class="modal-overlay" id="chatlogModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;color:#a78bfa;"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <div class="modal-title">Cari & Pilih Baris Chatlog</div>
+      <button id="modalCloseX" class="modal-close-btn" style="padding:6px 10px; min-height:36px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-search-row">
+        <div class="search-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="modalSearch" placeholder="Cari nama karakter, kata kunci, /me...">
+        </div>
+      </div>
+      <div class="modal-filter-row">
+        <label>
+          <input type="checkbox" id="modalFilterJunk" checked>
+          <span>Sembunyikan iklan / INFO / AdmCmd</span>
+        </label>
+      </div>
+      <div class="modal-list" id="modalList"></div>
+    </div>
+    <div class="modal-footer">
+      <div class="modal-stats" id="modalStats">0 baris</div>
+      <button id="modalDoneBtn" class="btn-primary" style="min-height:44px; padding:10px 20px;">
+        Selesai
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL PANDUAN ============ -->
+<div class="guide-modal-overlay" id="guideModal">
+  <div class="guide-modal">
+    <div class="guide-header">
+      <div class="guide-header-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 7l-7 5 7 5V7z" fill="#ffffff"/>
+          <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+        </svg>
+      </div>
+      <div style="flex: 1; min-width: 0;">
+        <div class="guide-title">Panduan Cepat SSRP Editor</div>
+        <div class="guide-subtitle">4 langkah mudah membuat screenshot RP</div>
+      </div>
+      <button class="guide-close" id="guideCloseX" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="guide-body">
+      <div class="guide-step">
+        <div class="guide-step-num s1"><span>1</span></div>
+        <div class="guide-step-content">
+          <div class="guide-step-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Upload Foto Utama
+          </div>
+          <div class="guide-step-desc">
+            Buka tab <b class="text-purple-300">Foto & Res</b>, pilih resolusi kanvas (mis. 1280×720), lalu upload screenshot GTA SA:MP. Ada juga tombol <b>Gunakan Foto Sampel</b> untuk coba-coba tanpa upload. Bisa tambah <b>Foto Overlay</b> untuk adegan POV ganda.
+          </div>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-step-num s2"><span>2</span></div>
+        <div class="guide-step-content">
+          <div class="guide-step-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Pilih Efek Sinematik
+          </div>
+          <div class="guide-step-desc">
+            Di tab <b class="text-pink-300">Efek Warna</b>, <b>geser kiri/kanan</b> kartu preset seperti <code>B&W / CK</code>, <code>Flashback</code>, atau <code>Cinematic Dark</code>. Thumbnail preview menampilkan hasil asli! Atau atur manual slider Grayscale, Sepia, Vignette, dll.
+          </div>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-step-num s3"><span>3</span></div>
+        <div class="guide-step-content">
+          <div class="guide-step-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Import / Paste Chatlog
+          </div>
+          <div class="guide-step-desc">
+            Di tab <b class="text-emerald-300">Chatlog</b>, klik <code>Import File chatlog.txt</code> untuk mencari baris lewat modal pencarian, atau langsung <b>paste</b> ke kotak Top / Bottom Chatlog. Warna SA:MP otomatis diterapkan.
+          </div>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-step-num s4"><span>4</span></div>
+        <div class="guide-step-content">
+          <div class="guide-step-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Geser Teks & Download
+          </div>
+          <div class="guide-step-desc">
+            <b>Drag</b> blok teks di kanvas preview untuk memindahkan posisinya. Atur background hitam, font size, dan watermark di tab <b class="text-amber-300">Gaya & Save</b>. Terakhir klik <code>Download PNG</code> untuk hasil resolusi penuh.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="guide-footer">
+      <button class="guide-ok-btn" id="guideOkBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Mengerti, Mulai!</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // ============ STATE ============
+  const canvas = document.getElementById('previewCanvas');
+  const ctx = canvas.getContext('2d', { alpha: false });
+
+  let mainImg = null, overlayImg = null;
+  let baseW = 1280, baseH = 720;
+  let usingSample = false;
+
+  let zoomMain = 1, panX = 0, panY = 0;
+  let ovOpacity = 1, ovScale = 1, ovX = 0, ovY = 0;
+  let ovShape = 'rect';
+
+  let grayscale = 0, sepia = 0, brightness = 1, contrast = 1,
+      saturation = 1, blur = 0, vignette = 0;
+  let cineBars = 0;
+  let activePreset = 'normal';
+
+  let textBgMode = 'per-line';
+  let textBgOpacity = 0.7;
+  let textBgPadding = 4;
+  let fontSize = 16;
+  let lineHeight = 1.4;
+  let topX = 20, topY = 20;
+  let botX = 20, botY = 500;
+  let maxTextWidth = 0;
+
+  let watermarkText = '';
+  let watermarkPos = 'br';
+  let watermarkSize = 14;
+  let watermarkOpacity = 0.7;
+
+  let topLines = [];
+  let botLines = [];
+
+  let dragTarget = null;
+  let dragStart = null;
+
+  let chatlogRawLines = [];
+  let chatlogPickedMap = {};
+  let modalFilterJunk = true;
+  let modalSearchQuery = '';
+
+  const PRESETS = [
+    { name: 'Normal',        key: 'normal',    g: 0,    s: 0,    b: 1.00, c: 1.00, sat: 1.00, v: 0.00, tint: null },
+    { name: 'B&W / CK',      key: 'bw',        g: 1,    s: 0,    b: 1.05, c: 1.45, sat: 0.00, v: 0.15, tint: null },
+    { name: 'Flashback',     key: 'flashback', g: 0.9,  s: 0.15, b: 0.95, c: 1.10, sat: 0.20, v: 0.35, tint: null },
+    { name: 'Sepia / Jadul', key: 'sepia',     g: 0,    s: 0.85, b: 1.00, c: 1.10, sat: 0.85, v: 0.20, tint: null },
+    { name: 'Cinematic Dark',key: 'cinematic', g: 0,    s: 0,    b: 0.80, c: 1.55, sat: 0.80, v: 0.40, tint: null },
+    { name: 'Night / Dingin',key: 'night',     g: 0.15, s: 0,    b: 0.75, c: 1.25, sat: 0.70, v: 0.25, tint: { r: -25, g: -10, b: 40 } },
+    { name: 'Warm Sunset',   key: 'sunset',    g: 0,    s: 0.20, b: 1.05, c: 1.20, sat: 1.15, v: 0.15, tint: { r: 35,  g: 10,  b: -25 } }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+
+  function updateExportInfo() {
+    $('exportInfo').textContent = `Output: ${baseW} × ${baseH} px · PNG`;
+  }
+
+  function showToast(msg) {
+    const t = $('toast');
+    $('toastMsg').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  // ============ SAMPLE SCENE ============
+  function generateSampleScene() {
+    const c = document.createElement('canvas');
+    c.width = 1280; c.height = 720;
+    const cx = c.getContext('2d');
+
+    const skyGrad = cx.createLinearGradient(0, 0, 0, 720);
+    skyGrad.addColorStop(0,    '#0a0e28');
+    skyGrad.addColorStop(0.30, '#1a1a4a');
+    skyGrad.addColorStop(0.55, '#4a2b5c');
+    skyGrad.addColorStop(0.72, '#c04a3a');
+    skyGrad.addColorStop(0.85, '#e88a3a');
+    skyGrad.addColorStop(1,    '#ffcc66');
+    cx.fillStyle = skyGrad;
+    cx.fillRect(0, 0, 1280, 720);
+
+    cx.fillStyle = '#ffffff';
+    for (let i = 0; i < 80; i++) {
+      const sx = Math.random() * 1280;
+      const sy = Math.random() * 300;
+      const r = Math.random() * 1.5 + 0.3;
+      cx.globalAlpha = Math.random() * 0.7 + 0.2;
+      cx.beginPath();
+      cx.arc(sx, sy, r, 0, Math.PI * 2);
+      cx.fill();
+    }
+    cx.globalAlpha = 1;
+
+    const moonGrad = cx.createRadialGradient(1050, 130, 5, 1050, 130, 70);
+    moonGrad.addColorStop(0, 'rgba(255, 250, 220, 1)');
+    moonGrad.addColorStop(0.4, 'rgba(255, 245, 200, 0.7)');
+    moonGrad.addColorStop(1, 'rgba(255, 240, 180, 0)');
+    cx.fillStyle = moonGrad;
+    cx.beginPath();
+    cx.arc(1050, 130, 70, 0, Math.PI * 2);
+    cx.fill();
+    cx.fillStyle = '#fffce8';
+    cx.beginPath();
+    cx.arc(1050, 130, 32, 0, Math.PI * 2);
+    cx.fill();
+    cx.fillStyle = 'rgba(200, 195, 160, 0.4)';
+    cx.beginPath(); cx.arc(1042, 124, 5, 0, Math.PI * 2); cx.fill();
+    cx.beginPath(); cx.arc(1058, 138, 4, 0, Math.PI * 2); cx.fill();
+    cx.beginPath(); cx.arc(1046, 142, 3, 0, Math.PI * 2); cx.fill();
+
+    cx.fillStyle = '#1a1a3e';
+    const cityFar = [
+      [0, 480, 80, 240], [80, 440, 60, 280], [140, 470, 70, 250],
+      [210, 420, 55, 300], [265, 460, 65, 260], [330, 430, 60, 290],
+      [390, 450, 75, 270], [465, 400, 50, 320], [515, 460, 80, 260],
+      [595, 440, 65, 280], [660, 470, 70, 250], [730, 420, 60, 300],
+      [790, 450, 75, 270], [865, 430, 55, 290], [920, 460, 70, 260],
+      [990, 440, 65, 280], [1055, 470, 80, 250], [1135, 430, 60, 290],
+      [1195, 460, 85, 260]
+    ];
+    cityFar.forEach(([x, y, w, h]) => cx.fillRect(x, y, w, h));
+
+    cx.fillStyle = '#0f0f28';
+    const cityMid = [
+      [0, 520, 120, 200], [120, 480, 90, 240], [210, 540, 110, 180],
+      [320, 500, 100, 220], [420, 530, 130, 190], [550, 470, 85, 250],
+      [635, 540, 115, 180], [750, 510, 105, 210], [855, 550, 120, 170],
+      [975, 490, 90, 230], [1065, 530, 110, 190], [1175, 510, 105, 210]
+    ];
+    cityMid.forEach(([x, y, w, h]) => cx.fillRect(x, y, w, h));
+
+    function drawWindows(x, y, w, h) {
+      const cols = Math.floor(w / 18);
+      const rows = Math.floor(h / 22);
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const wx = x + 8 + c * 18;
+          const wy = y + 10 + r * 22;
+          if (wx + 8 > x + w - 4) continue;
+          if (wy + 12 > y + h - 4) continue;
+          const lit = Math.random() > 0.45;
+          if (lit) {
+            cx.fillStyle = Math.random() > 0.3 ? '#ffe88a' : '#ffbb55';
+            cx.globalAlpha = Math.random() * 0.6 + 0.4;
+            cx.fillRect(wx, wy, 8, 12);
+          } else {
+            cx.fillStyle = '#050510';
+            cx.fillRect(wx, wy, 8, 12);
+          }
+        }
+      }
+      cx.globalAlpha = 1;
+    }
+    cityMid.forEach(([x, y, w, h]) => drawWindows(x, y, w, h));
+
+    const roadGrad = cx.createLinearGradient(0, 580, 0, 720);
+    roadGrad.addColorStop(0, '#1a1a2e');
+    roadGrad.addColorStop(1, '#0a0a18');
+    cx.fillStyle = roadGrad;
+    cx.beginPath();
+    cx.moveTo(0, 720); cx.lineTo(0, 620);
+    cx.lineTo(1280, 620); cx.lineTo(1280, 720);
+    cx.closePath(); cx.fill();
+
+    cx.fillStyle = '#3a3a4e';
+    cx.fillRect(0, 615, 1280, 8);
+    cx.fillStyle = '#252535';
+    cx.fillRect(0, 620, 1280, 4);
+
+    cx.strokeStyle = '#ffe88a';
+    cx.lineWidth = 4;
+    cx.setLineDash([40, 30]);
+    cx.beginPath();
+    cx.moveTo(0, 680);
+    cx.lineTo(1280, 680);
+    cx.stroke();
+    cx.setLineDash([]);
+
+    cx.strokeStyle = '#ffffff';
+    cx.lineWidth = 2;
+    cx.globalAlpha = 0.6;
+    cx.beginPath();
+    cx.moveTo(0, 660); cx.lineTo(1280, 660);
+    cx.moveTo(0, 700); cx.lineTo(1280, 700);
+    cx.stroke();
+    cx.globalAlpha = 1;
+
+    const lampPositions = [120, 320, 520, 720, 920, 1120];
+    lampPositions.forEach((lx) => {
+      cx.strokeStyle = '#2a2a3e';
+      cx.lineWidth = 5;
+      cx.beginPath();
+      cx.moveTo(lx, 620); cx.lineTo(lx, 470);
+      cx.stroke();
+      cx.fillStyle = '#3a3a50';
+      cx.fillRect(lx - 14, 462, 28, 10);
+      const glowGrad = cx.createRadialGradient(lx, 470, 2, lx, 470, 90);
+      glowGrad.addColorStop(0, 'rgba(255, 220, 130, 0.9)');
+      glowGrad.addColorStop(0.3, 'rgba(255, 200, 100, 0.4)');
+      glowGrad.addColorStop(1, 'rgba(255, 180, 80, 0)');
+      cx.fillStyle = glowGrad;
+      cx.beginPath();
+      cx.arc(lx, 470, 90, 0, Math.PI * 2);
+      cx.fill();
+      cx.fillStyle = '#fff8c8';
+      cx.beginPath();
+      cx.arc(lx, 470, 6, 0, Math.PI * 2);
+      cx.fill();
+    });
+
+    function drawPalm(x, groundY) {
+      cx.strokeStyle = '#1a1a14';
+      cx.lineWidth = 8;
+      cx.beginPath();
+      cx.moveTo(x, groundY);
+      cx.quadraticCurveTo(x - 8, groundY - 60, x - 5, groundY - 120);
+      cx.stroke();
+      const topX = x - 5;
+      const topY = groundY - 120;
+      cx.fillStyle = '#0f1810';
+      for (let a = 0; a < 7; a++) {
+        const angle = -Math.PI / 2 + (a - 3) * 0.5;
+        cx.save();
+        cx.translate(topX, topY);
+        cx.rotate(angle);
+        cx.beginPath();
+        cx.ellipse(40, 0, 45, 8, 0, 0, Math.PI * 2);
+        cx.fill();
+        cx.restore();
+      }
+    }
+    drawPalm(250, 620);
+    drawPalm(850, 620);
+    drawPalm(1050, 620);
+
+    cx.fillStyle = '#141428';
+    cx.beginPath();
+    cx.moveTo(0, 520);
+    cx.quadraticCurveTo(200, 440, 400, 500);
+    cx.quadraticCurveTo(600, 560, 800, 490);
+    cx.quadraticCurveTo(1000, 430, 1280, 510);
+    cx.lineTo(1280, 620);
+    cx.lineTo(0, 620);
+    cx.closePath();
+    cx.fill();
+
+    const vigGrad = cx.createRadialGradient(640, 360, 200, 640, 360, 800);
+    vigGrad.addColorStop(0, 'rgba(0,0,0,0)');
+    vigGrad.addColorStop(1, 'rgba(0,0,0,0.35)');
+    cx.fillStyle = vigGrad;
+    cx.fillRect(0, 0, 1280, 720);
+
+    return c;
+  }
+
+  function loadSampleScene() {
+    const sampleCanvas = generateSampleScene();
+    const img = new Image();
+    img.onload = () => {
+      mainImg = img;
+      usingSample = true;
+      const preset = $('resolutionSelect').value;
+      if (preset === 'original') {
+        setCanvasSize(img.width, img.height);
+      } else {
+        fitCover();
+      }
+      renderPresetGrid();
+      render();
+      showToast('Foto sampel dimuat! Coba klik preset efek.');
+    };
+    img.src = sampleCanvas.toDataURL('image/png');
+  }
+
+  // ============ PIXEL FILTERS ============
+  function applyPixelFilters(imgData, opts) {
+    const d = imgData.data;
+    const g = opts.grayscale, sep = opts.sepia, br = opts.brightness,
+          ct = opts.contrast, sat = opts.saturation, tint = opts.tint;
+    for (let i = 0; i < d.length; i += 4) {
+      let r = d[i], gr = d[i+1], b = d[i+2];
+      r *= br; gr *= br; b *= br;
+      r = (r - 128) * ct + 128; gr = (gr - 128) * ct + 128; b = (b - 128) * ct + 128;
+      if (sat !== 1) {
+        const lum = 0.299*r + 0.587*gr + 0.114*b;
+        r = lum + (r - lum) * sat; gr = lum + (gr - lum) * sat; b = lum + (b - lum) * sat;
+      }
+      if (g > 0) {
+        const lum = 0.299*r + 0.587*gr + 0.114*b;
+        r += (lum - r) * g; gr += (lum - gr) * g; b += (lum - b) * g;
+      }
+      if (sep > 0) {
+        const sr = (r*0.393)+(gr*0.769)+(b*0.189);
+        const sg = (r*0.349)+(gr*0.686)+(b*0.168);
+        const sb = (r*0.272)+(gr*0.534)+(b*0.131);
+        r += (sr - r) * sep; gr += (sg - gr) * sep; b += (sb - b) * sep;
+      }
+      if (tint) { r += tint.r; gr += tint.g; b += tint.b; }
+      d[i]   = r < 0 ? 0 : r > 255 ? 255 : r;
+      d[i+1] = gr < 0 ? 0 : gr > 255 ? 255 : gr;
+      d[i+2] = b < 0 ? 0 : b > 255 ? 255 : b;
+    }
+  }
+
+  function applyBlurToCanvas(cnv, radius) {
+    if (radius <= 0) return;
+    const w = cnv.width, h = cnv.height;
+    const srcCtx = cnv.getContext('2d');
+    const srcData = srcCtx.getImageData(0, 0, w, h);
+    const src = srcData.data;
+    const outData = srcCtx.createImageData(w, h);
+    const out = outData.data;
+    const r = Math.ceil(radius);
+    const kernel = [];
+    for (let i = -r; i <= r; i++) kernel.push(i);
+    const kLen = kernel.length;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        let sr=0,sg=0,sb=0,sa=0,cnt=0;
+        for (let k = 0; k < kLen; k++) {
+          const kx = x + kernel[k];
+          if (kx < 0 || kx >= w) continue;
+          const idx = (y * w + kx) * 4;
+          sr += src[idx]; sg += src[idx+1]; sb += src[idx+2]; sa += src[idx+3]; cnt++;
+        }
+        const oi = (y * w + x) * 4;
+        out[oi]=sr/cnt; out[oi+1]=sg/cnt; out[oi+2]=sb/cnt; out[oi+3]=sa/cnt;
+      }
+    }
+    const temp = new Uint8ClampedArray(out);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        let sr=0,sg=0,sb=0,sa=0,cnt=0;
+        for (let k = 0; k < kLen; k++) {
+          const ky = y + kernel[k];
+          if (ky < 0 || ky >= h) continue;
+          const idx = (ky * w + x) * 4;
+          sr += temp[idx]; sg += temp[idx+1]; sb += temp[idx+2]; sa += temp[idx+3]; cnt++;
+        }
+        const oi = (y * w + x) * 4;
+        out[oi]=sr/cnt; out[oi+1]=sg/cnt; out[oi+2]=sb/cnt; out[oi+3]=sa/cnt;
+      }
+    }
+    srcCtx.putImageData(outData, 0, 0);
+  }
+
+  // ============ CHAT PARSER ============
+  function parseChat(text, removeTs, autoClean) {
+    if (!text || !text.trim()) return [];
+    let lines = text.split('\n').filter(l => l.trim() !== '');
+    if (removeTs) {
+      lines = lines.map(l => l.replace(/^\[\d{1,2}:\d{2}:\d{2}\]\s*/, ''));
+    }
+    if (autoClean) {
+      lines = lines.filter(l => {
+        const t = l.trim();
+        if (/\[ADVERTISEMENT\]/i.test(t)) return false;
+        if (/\[INFO\]/i.test(t)) return false;
+        if (/^AdmCmd[:\s]/i.test(t)) return false;
+        if (/^\[ADMIN\]/i.test(t)) return false;
+        if (/^\[ADS\]/i.test(t)) return false;
+        if (/Server Announcement/i.test(t)) return false;
+        return true;
+      });
+    }
+    return lines.map(line => {
+      let t = line.trim();
+      let baseColor = '#FFFFFF';
+      if (t.startsWith('*')) baseColor = '#C2A2DA';
+      else if (/\(\(.*\)\)/.test(t)) baseColor = '#B4B4B4';
+      else if (t.endsWith('*')) baseColor = '#9ACD32';
+      else if (/\bshouts:\s*/i.test(t)) baseColor = '#FFA500';
+      else if (/\bwhispers:\s*/i.test(t)) baseColor = '#ADD8E6';
+      else if (/\b(radio|telepon|phone)\b/i.test(t)) baseColor = '#90EE90';
+      const segments = parseColorSegments(t, baseColor);
+      return { segments };
+    });
+  }
+
+  function parseColorSegments(text, defaultColor) {
+    const segs = [];
+    const re = /\{([0-9A-Fa-f]{6})\}/g;
+    let lastIndex = 0;
+    let currentColor = defaultColor;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > lastIndex) {
+        segs.push({ text: text.substring(lastIndex, m.index), color: currentColor });
+      }
+      currentColor = '#' + m[1];
+      lastIndex = re.lastIndex;
+    }
+    if (lastIndex < text.length) {
+      segs.push({ text: text.substring(lastIndex), color: currentColor });
+    }
+    if (segs.length === 0) segs.push({ text: text, color: defaultColor });
+    return segs;
+  }
+
+  function refreshChat() {
+    const removeTs = $('removeTimestamp').checked;
+    const autoClean = $('autoCleanChat').checked;
+    topLines = parseChat($('topChat').value, removeTs, autoClean);
+    botLines = parseChat($('bottomChat').value, removeTs, autoClean);
+    render();
+  }
+
+  // ============ RESOLUTION ============
+  function setCanvasSize(w, h) {
+    baseW = w; baseH = h;
+    canvas.width = w; canvas.height = h;
+    if (botY > h - 100) {
+      botY = Math.max(20, h - 180);
+      $('botY').value = botY;
+      $('botYVal').textContent = botY;
+    }
+    updateExportInfo();
+    render();
+  }
+
+  // ============ RENDER ============
+  let rafId = null;
+  let lastRenderTime = 0;
+  let needsRender = false;
+
+  function render() {
+    needsRender = true;
+    if (rafId !== null) return;
+    rafId = requestAnimationFrame(renderLoop);
+  }
+
+  function renderLoop(ts) {
+    rafId = null;
+    if (!needsRender) return;
+    const elapsed = ts - lastRenderTime;
+    if (elapsed < 15 && lastRenderTime !== 0) {
+      rafId = requestAnimationFrame(renderLoop);
+      return;
+    }
+    needsRender = false;
+    lastRenderTime = ts;
+    doRender();
+  }
+
+  function doRender() {
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#0a0c10';
+    ctx.fillRect(0, 0, w, h);
+
+    if (mainImg) {
+      const off = document.createElement('canvas');
+      off.width = w; off.height = h;
+      const octx = off.getContext('2d', { alpha: false });
+      octx.fillStyle = '#0a0c10';
+      octx.fillRect(0, 0, w, h);
+      const sW = mainImg.width * zoomMain;
+      const sH = mainImg.height * zoomMain;
+      const dX = (w - sW) / 2 + panX;
+      const dY = (h - sH) / 2 + panY;
+      octx.drawImage(mainImg, dX, dY, sW, sH);
+      const imgData = octx.getImageData(0, 0, w, h);
+      applyPixelFilters(imgData, {
+        grayscale, sepia, brightness, contrast, saturation,
+        tint: getTintForActivePreset()
+      });
+      octx.putImageData(imgData, 0, 0);
+      if (blur > 0) applyBlurToCanvas(off, blur);
+      ctx.drawImage(off, 0, 0);
+    } else {
+      ctx.fillStyle = '#2a2e42';
+      ctx.font = 'bold 24px Arial';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('Upload Foto Utama', w/2, h/2 - 20);
+      ctx.font = '14px Arial';
+      ctx.fillStyle = '#6b7280';
+      ctx.fillText('atau klik "Gunakan Foto Sampel" di panel', w/2, h/2 + 10);
+    }
+
+    if (vignette > 0) {
+      const grad = ctx.createRadialGradient(w/2, h/2, Math.min(w,h)*0.25, w/2, h/2, Math.max(w,h)*0.75);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(1, `rgba(0,0,0,${vignette})`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    if (overlayImg) {
+      ctx.save();
+      const oW = overlayImg.width * ovScale;
+      const oH = overlayImg.height * ovScale;
+      const oDX = (w - oW) / 2 + ovX;
+      const oDY = (h - oH) / 2 + ovY;
+      if (ovShape === 'circle') {
+        const r = Math.min(oW, oH) / 2;
+        ctx.beginPath();
+        ctx.arc(oDX + oW/2, oDY + oH/2, r, 0, Math.PI*2);
+        ctx.clip();
+      } else if (ovShape === 'split-left') {
+        ctx.beginPath(); ctx.rect(0, 0, w/2, h); ctx.clip();
+      } else if (ovShape === 'split-right') {
+        ctx.beginPath(); ctx.rect(w/2, 0, w/2, h); ctx.clip();
+      }
+      ctx.globalAlpha = ovOpacity;
+      ctx.drawImage(overlayImg, oDX, oDY, oW, oH);
+      ctx.globalAlpha = 1;
+      if (ovShape === 'rect' || ovShape === 'circle') {
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+        if (ovShape === 'circle') {
+          const r = Math.min(oW, oH) / 2;
+          ctx.beginPath();
+          ctx.arc(oDX + oW/2, oDY + oH/2, r, 0, Math.PI*2);
+          ctx.stroke();
+        } else {
+          ctx.strokeRect(oDX, oDY, oW, oH);
+        }
+      }
+      ctx.restore();
+    }
+
+    if (cineBars > 0) {
+      const barH = h * cineBars;
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, w, barH);
+      ctx.fillRect(0, h - barH, w, barH);
+    }
+
+    drawChatBlock(topLines, topX, topY);
+    drawChatBlock(botLines, botX, botY);
+
+    if (watermarkText && watermarkText.trim() !== '') {
+      drawWatermark(w, h);
+    }
+  }
+
+  function getTintForActivePreset() {
+    const p = PRESETS.find(x => x.key === activePreset);
+    return p && p.tint ? p.tint : null;
+  }
+
+  // ============ DRAW CHAT BLOCK ============
+  function drawChatBlock(lines, x, y) {
+    if (!lines || lines.length === 0) return;
+    ctx.save();
+    ctx.font = `bold ${fontSize}px Arial, 'Trebuchet MS', sans-serif`;
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    const lineH = fontSize * lineHeight;
+
+    const renderedLines = [];
+    lines.forEach(line => {
+      const segments = line.segments;
+      if (maxTextWidth > 0) {
+        const wrapped = wrapSegments(segments, maxTextWidth);
+        wrapped.forEach(segList => renderedLines.push(segList));
+      } else {
+        renderedLines.push(segments);
+      }
+    });
+
+    if (renderedLines.length === 0) { ctx.restore(); return; }
+    const totalH = lineH * renderedLines.length;
+
+    if (textBgMode === 'full-block' && textBgOpacity > 0) {
+      let maxW = 0;
+      renderedLines.forEach(segs => {
+        const w = measureSegments(segs);
+        if (w > maxW) maxW = w;
+      });
+      ctx.fillStyle = `rgba(0,0,0,${textBgOpacity})`;
+      ctx.fillRect(x - textBgPadding, y - textBgPadding,
+        maxW + textBgPadding*2, totalH + textBgPadding*2);
+    }
+
+    let cy = y;
+    renderedLines.forEach(segs => {
+      if (textBgMode === 'per-line' && textBgOpacity > 0) {
+        const w = measureSegments(segs);
+        ctx.fillStyle = `rgba(0,0,0,${textBgOpacity})`;
+        ctx.fillRect(x - textBgPadding, cy - textBgPadding,
+          w + textBgPadding*2, fontSize + textBgPadding*2);
+      }
+      let cx = x;
+      segs.forEach(seg => {
+        ctx.strokeStyle = '#000';
+        ctx.lineWidth = 3;
+        ctx.lineJoin = 'round';
+        ctx.strokeText(seg.text, cx, cy);
+        ctx.fillStyle = seg.color;
+        ctx.fillText(seg.text, cx, cy);
+        cx += ctx.measureText(seg.text).width;
+      });
+      cy += lineH;
+    });
+
+    ctx.restore();
+  }
+
+  function measureSegments(segs) {
+    let w = 0;
+    segs.forEach(s => { w += ctx.measureText(s.text).width; });
+    return w;
+  }
+
+  function wrapSegments(segments, maxW) {
+    const result = [];
+    let currentLine = [];
+    let currentLineWidth = 0;
+
+    function addTextToLine(text, color) {
+      const words = text.split(/(\s+)/);
+      words.forEach(word => {
+        if (word === '') return;
+        const wordW = ctx.measureText(word).width;
+        if (currentLineWidth + wordW > maxW && currentLine.length > 0) {
+          result.push(currentLine);
+          currentLine = [];
+          currentLineWidth = 0;
+          if (wordW > maxW) {
+            const chars = word.split('');
+            let chunk = '';
+            let chunkW = 0;
+            chars.forEach(ch => {
+              const cw = ctx.measureText(ch).width;
+              if (chunkW + cw > maxW && chunk !== '') {
+                currentLine.push({ text: chunk, color });
+                result.push(currentLine);
+                currentLine = [];
+                currentLineWidth = 0;
+                chunk = ch;
+                chunkW = cw;
+              } else {
+                chunk += ch;
+                chunkW += cw;
+              }
+            });
+            if (chunk !== '') {
+              currentLine.push({ text: chunk, color });
+              currentLineWidth += chunkW;
+            }
+            return;
+          }
+        }
+        currentLine.push({ text: word, color });
+        currentLineWidth += wordW;
+      });
+    }
+
+    segments.forEach(seg => {
+      addTextToLine(seg.text, seg.color);
+    });
+
+    if (currentLine.length > 0) result.push(currentLine);
+    if (result.length === 0) result.push(segments);
+    return result;
+  }
+
+  // ============ WATERMARK ============
+  function drawWatermark(w, h) {
+    ctx.save();
+    ctx.font = `bold ${watermarkSize}px Arial, sans-serif`;
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    const metrics = ctx.measureText(watermarkText);
+    const tw = metrics.width;
+    const pad = 16;
+    let wx, wy;
+    if (watermarkPos === 'tl') { wx = pad; wy = pad + watermarkSize; }
+    else if (watermarkPos === 'tr') { wx = w - tw - pad; wy = pad + watermarkSize; }
+    else if (watermarkPos === 'bl') { wx = pad; wy = h - pad; }
+    else { wx = w - tw - pad; wy = h - pad; }
+    ctx.globalAlpha = watermarkOpacity;
+    ctx.strokeStyle = '#000';
+    ctx.lineWidth = 3;
+    ctx.lineJoin = 'round';
+    ctx.strokeText(watermarkText, wx, wy);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(watermarkText, wx, wy);
+    ctx.restore();
+  }
+
+  // ============ PRESET THUMBNAILS ============
+  function generateThumbnail(preset, size) {
+    size = size || 90;
+    const c = document.createElement('canvas');
+    c.width = size; c.height = size;
+    const cx = c.getContext('2d', { alpha: false });
+    if (!mainImg) {
+      const grad = cx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, '#8b5cf6');
+      grad.addColorStop(1, '#6366f1');
+      cx.fillStyle = grad;
+      cx.fillRect(0, 0, size, size);
+      try {
+        const imgData = cx.getImageData(0, 0, size, size);
+        applyPixelFilters(imgData, {
+          grayscale: preset.g, sepia: preset.s, brightness: preset.b,
+          contrast: preset.c, saturation: preset.sat, tint: preset.tint
+        });
+        cx.putImageData(imgData, 0, 0);
+      } catch (e) {}
+      return c;
+    }
+    const srcRatio = mainImg.width / mainImg.height;
+    let drawW, drawH, dx, dy;
+    if (srcRatio > 1) {
+      drawH = size; drawW = size * srcRatio;
+      dx = (size - drawW) / 2; dy = 0;
+    } else {
+      drawW = size; drawH = size / srcRatio;
+      dx = 0; dy = (size - drawH) / 2;
+    }
+    cx.drawImage(mainImg, dx, dy, drawW, drawH);
+    try {
+      const imgData = cx.getImageData(0, 0, size, size);
+      applyPixelFilters(imgData, {
+        grayscale: preset.g, sepia: preset.s, brightness: preset.b,
+        contrast: preset.c, saturation: preset.sat, tint: preset.tint
+      });
+      cx.putImageData(imgData, 0, 0);
+    } catch (e) {}
+    if (preset.v > 0) {
+      const grad = cx.createRadialGradient(size/2, size/2, size*0.2, size/2, size/2, size*0.75);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(1, `rgba(0,0,0,${preset.v})`);
+      cx.fillStyle = grad;
+      cx.fillRect(0, 0, size, size);
+    }
+    return c;
+  }
+
+  function renderPresetGrid() {
+    const grid = $('presetGrid');
+    grid.innerHTML = '';
+    PRESETS.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'preset-card' + (activePreset === p.key ? ' active' : '');
+      card.dataset.presetKey = p.key;
+      const thumb = document.createElement('div');
+      thumb.className = 'preset-thumb';
+      thumb.appendChild(generateThumbnail(p, 90));
+      const name = document.createElement('div');
+      name.className = 'preset-name';
+      name.textContent = p.name;
+      card.appendChild(thumb);
+      card.appendChild(name);
+      card.addEventListener('click', (e) => {
+        if (presetCarouselDragging) return;
+        applyPreset(p.key);
+      });
+      grid.appendChild(card);
+    });
+    $('presetHint').textContent = mainImg
+      ? 'Geser kartu ke kiri/kanan, tap untuk terapkan'
+      : 'Upload foto / klik "Gunakan Foto Sampel" untuk lihat preview';
+  }
+
+  function applyPreset(key) {
+    const p = PRESETS.find(x => x.key === key);
+    if (!p) return;
+    activePreset = key;
+    grayscale = p.g; sepia = p.s; brightness = p.b;
+    contrast = p.c; saturation = p.sat; vignette = p.v;
+    $('grayscale').value = grayscale;
+    $('sepia').value = sepia;
+    $('brightness').value = brightness;
+    $('contrast').value = contrast;
+    $('saturation').value = saturation;
+    $('vignette').value = vignette;
+    $('grayVal').textContent = Math.round(grayscale * 100) + '%';
+    $('sepiaVal').textContent = Math.round(sepia * 100) + '%';
+    $('brightVal').textContent = Math.round(brightness * 100) + '%';
+    $('contrastVal').textContent = Math.round(contrast * 100) + '%';
+    $('satVal').textContent = Math.round(saturation * 100) + '%';
+    $('vignetteVal').textContent = Math.round(vignette * 100) + '%';
+    document.querySelectorAll('.preset-card').forEach(c => {
+      c.classList.toggle('active', c.dataset.presetKey === key);
+    });
+    render();
+    saveDraftDebounced();
+  }
+
+  function clearPresetHighlight() {
+    document.querySelectorAll('.preset-card').forEach(c => c.classList.remove('active'));
+  }
+
+  // ============ TAB BAR LOGIC ============
+  const tabDock = $('tabDock');
+  const tabIndicator = $('tabIndicator');
+  const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+
+  function moveTabIndicatorTo(btn) {
+    if (!btn || !tabIndicator) return;
+    const dockRect = tabDock.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+    const relativeLeft = btnRect.left - dockRect.left + tabDock.scrollLeft;
+    const relativeWidth = btnRect.width;
+    const pad = 5;
+    tabIndicator.style.transform = `translate3d(${relativeLeft - pad}px, 0, 0)`;
+    tabIndicator.style.width = `${relativeWidth}px`;
+  }
+
+  function activateTab(btn) {
+    if (!btn) return;
+    tabBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    moveTabIndicatorTo(btn);
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('#tabContent > div').forEach(p => p.classList.add('hidden'));
+    const target = $('pane-' + tab);
+    target.classList.remove('hidden');
+    target.style.animation = 'none';
+    void target.offsetHeight;
+    target.style.animation = '';
+    const tc = $('tabContent');
+    if (tc) tc.scrollTop = 0;
+    try {
+      const dockRect = tabDock.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      const needScrollLeft = tabDock.scrollLeft + (btnRect.left - dockRect.left) - (dockRect.width / 2) + (btnRect.width / 2);
+      tabDock.scrollTo({ left: Math.max(0, needScrollLeft), behavior: 'smooth' });
+    } catch (e) {}
+  }
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => activateTab(btn));
+  });
+
+  let tabDockDragging = false;
+  let tabDockStartX = 0;
+  let tabDockScrollStart = 0;
+  let tabDockMoved = false;
+
+  tabDock.addEventListener('mousedown', (e) => {
+    tabDockDragging = true;
+    tabDockMoved = false;
+    tabDockStartX = e.pageX;
+    tabDockScrollStart = tabDock.scrollLeft;
+    tabDock.style.cursor = 'grabbing';
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!tabDockDragging) return;
+    const dx = e.pageX - tabDockStartX;
+    if (Math.abs(dx) > 4) tabDockMoved = true;
+    if (tabDockMoved) {
+      tabDock.scrollLeft = tabDockScrollStart - dx;
+      e.preventDefault();
+    }
+  });
+
+  window.addEventListener('mouseup', () => {
+    tabDockDragging = false;
+    tabDock.style.cursor = '';
+  });
+
+  let tabDockScrollRaf = null;
+  tabDock.addEventListener('scroll', () => {
+    if (tabDockScrollRaf) return;
+    tabDockScrollRaf = requestAnimationFrame(() => {
+      tabDockScrollRaf = null;
+      const active = tabBtns.find(b => b.classList.contains('active'));
+      if (active) moveTabIndicatorTo(active);
+    });
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    const active = tabBtns.find(b => b.classList.contains('active'));
+    if (active) moveTabIndicatorTo(active);
+  });
+
+  // ============ PRESET CAROUSEL DRAG ============
+  let presetCarouselDragging = false;
+  let presetCarouselStartX = 0;
+  let presetCarouselScrollStart = 0;
+  let presetCarouselMoved = false;
+
+  function setupPresetCarouselDrag() {
+    const grid = $('presetGrid');
+    if (!grid) return;
+    grid.addEventListener('mousedown', (e) => {
+      presetCarouselDragging = false;
+      presetCarouselMoved = false;
+      presetCarouselStartX = e.pageX;
+      presetCarouselScrollStart = grid.scrollLeft;
+      grid.classList.add('dragging');
+      const onMove = (ev) => {
+        const dx = ev.pageX - presetCarouselStartX;
+        if (Math.abs(dx) > 5) {
+          presetCarouselDragging = true;
+          presetCarouselMoved = true;
+        }
+        if (presetCarouselMoved) {
+          grid.scrollLeft = presetCarouselScrollStart - dx;
+          ev.preventDefault();
+        }
+      };
+      const onUp = () => {
+        grid.classList.remove('dragging');
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+        setTimeout(() => { presetCarouselDragging = false; }, 80);
+      };
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+    });
+  }
+
+  // ============ HELP BUTTONS ============
+  $('helpBtnMobile').addEventListener('click', openGuide);
+  $('helpBtnDesktop').addEventListener('click', openGuide);
+
+  function openGuide() { $('guideModal').classList.add('show'); }
+  function closeGuide() { $('guideModal').classList.remove('show'); }
+  $('guideCloseX').addEventListener('click', closeGuide);
+  $('guideOkBtn').addEventListener('click', closeGuide);
+  $('guideModal').addEventListener('click', function(e) {
+    if (e.target === this) closeGuide();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && $('guideModal').classList.contains('show')) closeGuide();
+  });
+
+  $('useSampleBtn').addEventListener('click', () => loadSampleScene());
+
+  // ============ RESOLUTION ============
+  $('resolutionSelect').addEventListener('change', function() {
+    const v = this.value;
+    if (v === 'original' && mainImg) {
+      setCanvasSize(mainImg.width, mainImg.height);
+      $('customSizeRow').classList.add('hidden');
+      $('applyCustomSize').classList.add('hidden');
+    } else if (v === 'custom') {
+      $('customSizeRow').classList.remove('hidden');
+      $('applyCustomSize').classList.remove('hidden');
+    } else {
+      const [w, h] = v.split('x').map(Number);
+      setCanvasSize(w, h);
+      $('customSizeRow').classList.add('hidden');
+      $('applyCustomSize').classList.add('hidden');
+    }
+    saveDraftDebounced();
+  });
+
+  $('applyCustomSize').addEventListener('click', function() {
+    let w = parseInt($('customW').value) || 1280;
+    let h = parseInt($('customH').value) || 720;
+    w = Math.max(100, Math.min(4000, w));
+    h = Math.max(100, Math.min(4000, h));
+    setCanvasSize(w, h);
+    saveDraftDebounced();
+  });
+
+  $('customW').addEventListener('input', function() {
+    let w = parseInt(this.value) || 1280;
+    w = Math.max(100, Math.min(4000, w));
+    setCanvasSize(w, parseInt($('customH').value) || 720);
+  });
+  $('customH').addEventListener('input', function() {
+    let h = parseInt(this.value) || 720;
+    h = Math.max(100, Math.min(4000, h));
+    setCanvasSize(parseInt($('customW').value) || 1280, h);
+  });
+
+  // ============ UPLOAD MAIN ============
+  $('uploadMain').addEventListener('change', function(e) {
+    const f = e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        mainImg = img;
+        usingSample = false;
+        const preset = $('resolutionSelect').value;
+        if (preset === 'original') setCanvasSize(img.width, img.height);
+        else fitCover();
+        renderPresetGrid();
+        render();
+        showToast('Foto utama berhasil diupload!');
+      };
+      img.src = ev.target.result;
+    };
+    r.readAsDataURL(f);
+  });
+
+  function fitCover() {
+    if (!mainImg) return;
+    const w = canvas.width, h = canvas.height;
+    zoomMain = Math.max(w / mainImg.width, h / mainImg.height);
+    panX = 0; panY = 0;
+    $('zoomMain').value = zoomMain;
+    $('panX').value = 0; $('panY').value = 0;
+    $('zoomVal').textContent = Math.round(zoomMain * 100) + '%';
+    $('panXVal').textContent = '0';
+    $('panYVal').textContent = '0';
+    render();
+  }
+
+  $('fitCoverBtn').addEventListener('click', fitCover);
+  $('resetMainBtn').addEventListener('click', () => {
+    zoomMain = 1; panX = 0; panY = 0;
+    $('zoomMain').value = 1; $('panX').value = 0; $('panY').value = 0;
+    $('zoomVal').textContent = '100%';
+    $('panXVal').textContent = '0';
+    $('panYVal').textContent = '0';
+    render();
+  });
+
+  // ============ UPLOAD OVERLAY ============
+  $('uploadOverlay').addEventListener('change', function(e) {
+    const f = e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        overlayImg = img;
+        ovOpacity = 1; ovScale = 1; ovX = 0; ovY = 0;
+        $('ovOpacity').value = 1; $('ovScale').value = 1;
+        $('ovX').value = 0; $('ovY').value = 0;
+        $('ovOpacityVal').textContent = '100%';
+        $('ovScaleVal').textContent = '100%';
+        $('ovXVal').textContent = '0';
+        $('ovYVal').textContent = '0';
+        render();
+      };
+      img.src = ev.target.result;
+    };
+    r.readAsDataURL(f);
+  });
+  $('removeOverlayBtn').addEventListener('click', () => {
+    overlayImg = null;
+    render();
+  });
+
+  // ============ MAIN TRANSFORM ============
+  $('zoomMain').addEventListener('input', e => {
+    zoomMain = parseFloat(e.target.value);
+    $('zoomVal').textContent = Math.round(zoomMain * 100) + '%';
+    render(); saveDraftDebounced();
+  });
+  $('panX').addEventListener('input', e => {
+    panX = parseFloat(e.target.value);
+    $('panXVal').textContent = panX;
+    render(); saveDraftDebounced();
+  });
+  $('panY').addEventListener('input', e => {
+    panY = parseFloat(e.target.value);
+    $('panYVal').textContent = panY;
+    render(); saveDraftDebounced();
+  });
+
+  // ============ OVERLAY CONTROL ============
+  $('ovOpacity').addEventListener('input', e => {
+    ovOpacity = parseFloat(e.target.value);
+    $('ovOpacityVal').textContent = Math.round(ovOpacity * 100) + '%';
+    render(); saveDraftDebounced();
+  });
+  $('ovScale').addEventListener('input', e => {
+    ovScale = parseFloat(e.target.value);
+    $('ovScaleVal').textContent = Math.round(ovScale * 100) + '%';
+    render(); saveDraftDebounced();
+  });
+  $('ovX').addEventListener('input', e => {
+    ovX = parseFloat(e.target.value);
+    $('ovXVal').textContent = ovX;
+    render(); saveDraftDebounced();
+  });
+  $('ovY').addEventListener('input', e => {
+    ovY = parseFloat(e.target.value);
+    $('ovYVal').textContent = ovY;
+    render(); saveDraftDebounced();
+  });
+  $('ovShape').addEventListener('change', e => {
+    ovShape = e.target.value;
+    render(); saveDraftDebounced();
+  });
+
+  // ============ EFFECTS ============
+  $('grayscale').addEventListener('input', e => {
+    grayscale = parseFloat(e.target.value);
+    $('grayVal').textContent = Math.round(grayscale * 100) + '%';
+    activePreset = null; clearPresetHighlight();
+    render(); saveDraftDebounced();
+  });
+  $('sepia').addEventListener('input', e => {
+    sepia = parseFloat(e.target.value);
+    $('sepiaVal').textContent = Math.round(sepia * 100) + '%';
+    activePreset = null; clearPresetHighlight();
+    render(); saveDraftDebounced();
+  });
+  $('brightness').addEventListener('input', e => {
+    brightness = parseFloat(e.target.value);
+    $('brightVal').textContent = Math.round(brightness * 100) + '%';
+    activePreset = null; clearPresetHighlight();
+    render(); saveDraftDebounced();
+  });
+  $('contrast').addEventListener('input', e => {
+    contrast = parseFloat(e.target.value);
+    $('contrastVal').textContent = Math.round(contrast * 100) + '%';
+    activePreset = null; clearPresetHighlight();
+    render(); saveDraftDebounced();
+  });
+  $('saturation').addEventListener('input', e => {
+    saturation = parseFloat(e.target.value);
+    $('satVal').textContent = Math.round(saturation * 100) + '%';
+    activePreset = null; clearPresetHighlight();
+    render(); saveDraftDebounced();
+  });
+  $('blur').addEventListener('input', e => {
+    blur = parseFloat(e.target.value);
+    $('blurVal').textContent = blur.toFixed(1) + 'px';
+    render(); saveDraftDebounced();
+  });
+  $('vignette').addEventListener('input', e => {
+    vignette = parseFloat(e.target.value);
+    $('vignetteVal').textContent = Math.round(vignette * 100) + '%';
+    activePreset = null; clearPresetHighlight();
+    render(); saveDraftDebounced();
+  });
+  $('cineBars').addEventListener('input', e => {
+    cineBars = parseFloat(e.target.value);
+    $('cineBarsVal').textContent = Math.round(cineBars * 100) + '%';
+    render(); saveDraftDebounced();
+  });
+
+  $('resetFiltersBtn').addEventListener('click', () => {
+    grayscale = 0; sepia = 0; brightness = 1; contrast = 1;
+    saturation = 1; blur = 0; vignette = 0; cineBars = 0;
+    activePreset = 'normal';
+    $('grayscale').value = 0; $('sepia').value = 0;
+    $('brightness').value = 1; $('contrast').value = 1;
+    $('saturation').value = 1; $('blur').value = 0;
+    $('vignette').value = 0; $('cineBars').value = 0;
+    $('grayVal').textContent = '0%';
+    $('sepiaVal').textContent = '0%';
+    $('brightVal').textContent = '100%';
+    $('contrastVal').textContent = '100%';
+    $('satVal').textContent = '100%';
+    $('blurVal').textContent = '0px';
+    $('vignetteVal').textContent = '0%';
+    $('cineBarsVal').textContent = '0%';
+    document.querySelectorAll('.preset-card').forEach(c => {
+      c.classList.toggle('active', c.dataset.presetKey === 'normal');
+    });
+    render(); saveDraftDebounced();
+  });
+
+  // ============ CHATLOG ============
+  $('topChat').addEventListener('input', () => { refreshChat(); saveDraftDebounced(); });
+  $('bottomChat').addEventListener('input', () => { refreshChat(); saveDraftDebounced(); });
+  $('removeTimestamp').addEventListener('change', () => { refreshChat(); saveDraftDebounced(); });
+  $('autoCleanChat').addEventListener('change', () => { refreshChat(); saveDraftDebounced(); });
+
+  $('maxWidth').addEventListener('input', e => {
+    maxTextWidth = parseInt(e.target.value);
+    $('maxWidthVal').textContent = maxTextWidth === 0 ? 'Off' : maxTextWidth + 'px';
+    render(); saveDraftDebounced();
+  });
+
+  // ============ TEXT CONFIG ============
+  $('textBgMode').addEventListener('change', e => {
+    textBgMode = e.target.value;
+    render(); saveDraftDebounced();
+  });
+  $('textBgOpacity').addEventListener('input', e => {
+    textBgOpacity = parseFloat(e.target.value);
+    $('bgOpacityVal').textContent = Math.round(textBgOpacity * 100) + '%';
+    render(); saveDraftDebounced();
+  });
+  $('textBgPadding').addEventListener('input', e => {
+    textBgPadding = parseInt(e.target.value);
+    $('bgPaddingVal').textContent = textBgPadding + 'px';
+    render(); saveDraftDebounced();
+  });
+  $('fontSize').addEventListener('input', e => {
+    fontSize = parseInt(e.target.value);
+    $('fontSizeVal').textContent = fontSize + 'px';
+    render(); saveDraftDebounced();
+  });
+  $('lineHeight').addEventListener('input', e => {
+    lineHeight = parseFloat(e.target.value);
+    $('lineHeightVal').textContent = lineHeight.toFixed(2);
+    render(); saveDraftDebounced();
+  });
+  $('topX').addEventListener('input', e => {
+    topX = parseInt(e.target.value);
+    $('topXVal').textContent = topX;
+    render(); saveDraftDebounced();
+  });
+  $('topY').addEventListener('input', e => {
+    topY = parseInt(e.target.value);
+    $('topYVal').textContent = topY;
+    render(); saveDraftDebounced();
+  });
+  $('botX').addEventListener('input', e => {
+    botX = parseInt(e.target.value);
+    $('botXVal').textContent = botX;
+    render(); saveDraftDebounced();
+  });
+  $('botY').addEventListener('input', e => {
+    botY = parseInt(e.target.value);
+    $('botYVal').textContent = botY;
+    render(); saveDraftDebounced();
+  });
+  $('resetTextPosBtn').addEventListener('click', () => {
+    topX = 20; topY = 20;
+    botX = 20; botY = Math.max(20, canvas.height - 180);
+    $('topX').value = topX; $('topY').value = topY;
+    $('botX').value = botX; $('botY').value = botY;
+    $('topXVal').textContent = topX;
+    $('topYVal').textContent = topY;
+    $('botXVal').textContent = botX;
+    $('botYVal').textContent = botY;
+    render(); saveDraftDebounced();
+  });
+
+  // ============ WATERMARK ============
+  $('watermarkText').addEventListener('input', e => {
+    watermarkText = e.target.value;
+    render(); saveDraftDebounced();
+  });
+  $('watermarkPos').addEventListener('change', e => {
+    watermarkPos = e.target.value;
+    render(); saveDraftDebounced();
+  });
+  $('watermarkSize').addEventListener('change', e => {
+    watermarkSize = parseInt(e.target.value);
+    render(); saveDraftDebounced();
+  });
+  $('watermarkOpacity').addEventListener('input', e => {
+    watermarkOpacity = parseFloat(e.target.value);
+    $('wmOpacityVal').textContent = Math.round(watermarkOpacity * 100) + '%';
+    render(); saveDraftDebounced();
+  });
+
+  // ============ DOWNLOAD ============
+  function downloadPNG() {
+    doRender();
+    try {
+      const link = document.createElement('a');
+      link.download = `ssrp-editor-${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('PNG berhasil di-download!');
+    } catch (e) {
+      alert('Gagal download: ' + e.message);
+    }
+  }
+  $('downloadBtn').addEventListener('click', downloadPNG);
+  $('downloadBtnMobile').addEventListener('click', downloadPNG);
+
+  // ============ TOUCH / MOUSE DRAG ============
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const sx = canvas.width / rect.width;
+    const sy = canvas.height / rect.height;
+    let cx, cy;
+    if (e.touches && e.touches.length) {
+      cx = e.touches[0].clientX; cy = e.touches[0].clientY;
+    } else { cx = e.clientX; cy = e.clientY; }
+    return { x: (cx - rect.left) * sx, y: (cy - rect.top) * sy };
+  }
+
+  function hitTestChat(lines, x0, y0, p) {
+    if (!lines.length) return false;
+    const lineH = fontSize * lineHeight;
+    ctx.save();
+    ctx.font = `bold ${fontSize}px Arial, sans-serif`;
+    let maxW = 0;
+    lines.forEach(line => {
+      let lw = 0;
+      line.segments.forEach(s => { lw += ctx.measureText(s.text).width; });
+      if (lw > maxW) maxW = lw;
+    });
+    ctx.restore();
+    const totalH = lineH * lines.length;
+    return p.x >= x0 - 10 && p.x <= x0 + maxW + 20
+        && p.y >= y0 - 10 && p.y <= y0 + totalH + 20;
+  }
+
+  function hitTestOverlay(p) {
+    if (!overlayImg) return false;
+    const w = canvas.width, h = canvas.height;
+    const oW = overlayImg.width * ovScale;
+    const oH = overlayImg.height * ovScale;
+    const oDX = (w - oW) / 2 + ovX;
+    const oDY = (h - oH) / 2 + ovY;
+    return p.x >= oDX && p.x <= oDX + oW && p.y >= oDY && p.y <= oDY + oH;
+  }
+
+  let dragRafId = null;
+  let pendingDragPos = null;
+
+  function startDrag(e) {
+    const p = getPos(e);
+    if (hitTestChat(topLines, topX, topY, p)) dragTarget = 'top';
+    else if (hitTestChat(botLines, botX, botY, p)) dragTarget = 'bottom';
+    else if (hitTestOverlay(p)) dragTarget = 'overlay';
+    else return;
+    dragStart = { x: p.x, y: p.y, topX, topY, botX, botY, ovX, ovY };
+    if (e.cancelable) e.preventDefault();
+  }
+
+  function moveDrag(e) {
+    if (!dragTarget) return;
+    pendingDragPos = getPos(e);
+    if (dragRafId !== null) {
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
+    dragRafId = requestAnimationFrame(processDrag);
+    if (e.cancelable) e.preventDefault();
+  }
+
+  function processDrag() {
+    dragRafId = null;
+    if (!dragTarget || !pendingDragPos) return;
+    const p = pendingDragPos;
+    pendingDragPos = null;
+    const dx = p.x - dragStart.x;
+    const dy = p.y - dragStart.y;
+    if (dragTarget === 'top') {
+      topX = Math.round(dragStart.topX + dx);
+      topY = Math.round(dragStart.topY + dy);
+      $('topX').value = topX; $('topY').value = topY;
+      $('topXVal').textContent = topX;
+      $('topYVal').textContent = topY;
+    } else if (dragTarget === 'bottom') {
+      botX = Math.round(dragStart.botX + dx);
+      botY = Math.round(dragStart.botY + dy);
+      $('botX').value = botX; $('botY').value = botY;
+      $('botXVal').textContent = botX;
+      $('botYVal').textContent = botY;
+    } else if (dragTarget === 'overlay') {
+      ovX = Math.round(dragStart.ovX + dx);
+      ovY = Math.round(dragStart.ovY + dy);
+      $('ovX').value = ovX; $('ovY').value = ovY;
+      $('ovXVal').textContent = ovX;
+      $('ovYVal').textContent = ovY;
+    }
+    render();
+  }
+
+  function endDrag() {
+    dragTarget = null;
+    dragStart = null;
+    pendingDragPos = null;
+    if (dragRafId !== null) {
+      cancelAnimationFrame(dragRafId);
+      dragRafId = null;
+    }
+    saveDraftDebounced();
+  }
+
+  canvas.addEventListener('mousedown', startDrag);
+  window.addEventListener('mousemove', moveDrag);
+  window.addEventListener('mouseup', endDrag);
+  canvas.addEventListener('touchstart', startDrag, { passive: false });
+  window.addEventListener('touchmove', moveDrag, { passive: false });
+  window.addEventListener('touchend', endDrag);
+  window.addEventListener('touchcancel', endDrag);
+
+  // ============ AUTO-SAVE DRAFT ============
+  const DRAFT_KEY = 'ssrp-editor-draft-v3';
+  let saveTimer = null;
+
+  function saveDraftDebounced() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveDraft, 600);
+  }
+
+  function saveDraft() {
+    try {
+      const data = {
+        topChat: $('topChat').value,
+        bottomChat: $('bottomChat').value,
+        removeTimestamp: $('removeTimestamp').checked,
+        autoCleanChat: $('autoCleanChat').checked,
+        resolution: $('resolutionSelect').value,
+        customW: $('customW').value,
+        customH: $('customH').value,
+        zoomMain, panX, panY,
+        ovOpacity, ovScale, ovX, ovY, ovShape,
+        grayscale, sepia, brightness, contrast, saturation,
+        blur, vignette, cineBars, activePreset,
+        textBgMode, textBgOpacity, textBgPadding,
+        fontSize, lineHeight,
+        topX, topY, botX, botY,
+        maxTextWidth,
+        watermarkText, watermarkPos, watermarkSize, watermarkOpacity
+      };
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+
+  function loadDraft() {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return false;
+      const d = JSON.parse(raw);
+      if (d.topChat !== undefined) $('topChat').value = d.topChat;
+      if (d.bottomChat !== undefined) $('bottomChat').value = d.bottomChat;
+      if (d.removeTimestamp !== undefined) $('removeTimestamp').checked = d.removeTimestamp;
+      if (d.autoCleanChat !== undefined) $('autoCleanChat').checked = d.autoCleanChat;
+      if (d.resolution) {
+        $('resolutionSelect').value = d.resolution;
+        if (d.resolution === 'custom') {
+          $('customSizeRow').classList.remove('hidden');
+          $('applyCustomSize').classList.remove('hidden');
+          if (d.customW) $('customW').value = d.customW;
+          if (d.customH) $('customH').value = d.customH;
+          setCanvasSize(parseInt(d.customW) || 1280, parseInt(d.customH) || 720);
+        } else if (d.resolution !== 'original') {
+          const [w, h] = d.resolution.split('x').map(Number);
+          setCanvasSize(w, h);
+        }
+      }
+      if (typeof d.zoomMain === 'number') { zoomMain = d.zoomMain; $('zoomMain').value = d.zoomMain; $('zoomVal').textContent = Math.round(d.zoomMain*100)+'%'; }
+      if (typeof d.panX === 'number') { panX = d.panX; $('panX').value = d.panX; $('panXVal').textContent = d.panX; }
+      if (typeof d.panY === 'number') { panY = d.panY; $('panY').value = d.panY; $('panYVal').textContent = d.panY; }
+      if (typeof d.ovOpacity === 'number') { ovOpacity = d.ovOpacity; $('ovOpacity').value = d.ovOpacity; $('ovOpacityVal').textContent = Math.round(d.ovOpacity*100)+'%'; }
+      if (typeof d.ovScale === 'number') { ovScale = d.ovScale; $('ovScale').value = d.ovScale; $('ovScaleVal').textContent = Math.round(d.ovScale*100)+'%'; }
+      if (typeof d.ovX === 'number') { ovX = d.ovX; $('ovX').value = d.ovX; $('ovXVal').textContent = d.ovX; }
+      if (typeof d.ovY === 'number') { ovY = d.ovY; $('ovY').value = d.ovY; $('ovYVal').textContent = d.ovY; }
+      if (d.ovShape) { ovShape = d.ovShape; $('ovShape').value = d.ovShape; }
+      if (typeof d.grayscale === 'number') { grayscale = d.grayscale; $('grayscale').value = d.grayscale; $('grayVal').textContent = Math.round(d.grayscale*100)+'%'; }
+      if (typeof d.sepia === 'number') { sepia = d.sepia; $('sepia').value = d.sepia; $('sepiaVal').textContent = Math.round(d.sepia*100)+'%'; }
+      if (typeof d.brightness === 'number') { brightness = d.brightness; $('brightness').value = d.brightness; $('brightVal').textContent = Math.round(d.brightness*100)+'%'; }
+      if (typeof d.contrast === 'number') { contrast = d.contrast; $('contrast').value = d.contrast; $('contrastVal').textContent = Math.round(d.contrast*100)+'%'; }
+      if (typeof d.saturation === 'number') { saturation = d.saturation; $('saturation').value = d.saturation; $('satVal').textContent = Math.round(d.saturation*100)+'%'; }
+      if (typeof d.blur === 'number') { blur = d.blur; $('blur').value = d.blur; $('blurVal').textContent = d.blur.toFixed(1)+'px'; }
+      if (typeof d.vignette === 'number') { vignette = d.vignette; $('vignette').value = d.vignette; $('vignetteVal').textContent = Math.round(d.vignette*100)+'%'; }
+      if (typeof d.cineBars === 'number') { cineBars = d.cineBars; $('cineBars').value = d.cineBars; $('cineBarsVal').textContent = Math.round(d.cineBars*100)+'%'; }
+      if (d.activePreset) activePreset = d.activePreset;
+      if (d.textBgMode) { textBgMode = d.textBgMode; $('textBgMode').value = d.textBgMode; }
+      if (typeof d.textBgOpacity === 'number') { textBgOpacity = d.textBgOpacity; $('textBgOpacity').value = d.textBgOpacity; $('bgOpacityVal').textContent = Math.round(d.textBgOpacity*100)+'%'; }
+      if (typeof d.textBgPadding === 'number') { textBgPadding = d.textBgPadding; $('textBgPadding').value = d.textBgPadding; $('bgPaddingVal').textContent = d.textBgPadding+'px'; }
+      if (typeof d.fontSize === 'number') { fontSize = d.fontSize; $('fontSize').value = d.fontSize; $('fontSizeVal').textContent = d.fontSize+'px'; }
+      if (typeof d.lineHeight === 'number') { lineHeight = d.lineHeight; $('lineHeight').value = d.lineHeight; $('lineHeightVal').textContent = d.lineHeight.toFixed(2); }
+      if (typeof d.topX === 'number') { topX = d.topX; $('topX').value = d.topX; $('topXVal').textContent = d.topX; }
+      if (typeof d.topY === 'number') { topY = d.topY; $('topY').value = d.topY; $('topYVal').textContent = d.topY; }
+      if (typeof d.botX === 'number') { botX = d.botX; $('botX').value = d.botX; $('botXVal').textContent = d.botX; }
+      if (typeof d.botY === 'number') { botY = d.botY; $('botY').value = d.botY; $('botYVal').textContent = d.botY; }
+      if (typeof d.maxTextWidth === 'number') { maxTextWidth = d.maxTextWidth; $('maxWidth').value = d.maxTextWidth; $('maxWidthVal').textContent = d.maxTextWidth === 0 ? 'Off' : d.maxTextWidth+'px'; }
+      if (d.watermarkText !== undefined) { watermarkText = d.watermarkText; $('watermarkText').value = d.watermarkText; }
+      if (d.watermarkPos) { watermarkPos = d.watermarkPos; $('watermarkPos').value = d.watermarkPos; }
+      if (d.watermarkSize) { watermarkSize = parseInt(d.watermarkSize); $('watermarkSize').value = d.watermarkSize; }
+      if (typeof d.watermarkOpacity === 'number') { watermarkOpacity = d.watermarkOpacity; $('watermarkOpacity').value = d.watermarkOpacity; $('wmOpacityVal').textContent = Math.round(d.watermarkOpacity*100)+'%'; }
+      return true;
+    } catch (e) {
+      console.warn('Gagal load draft:', e);
+      return false;
+    }
+  }
+
+  $('clearDraftBtn').addEventListener('click', () => {
+    if (!confirm('Hapus draft tersimpan? Chatlog & pengaturan akan di-reset ke default.')) return;
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    showToast('Draft dihapus!');
+    setTimeout(() => location.reload(), 600);
+  });
+
+  window.addEventListener('beforeunload', saveDraft);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) saveDraft();
+  });
+
+  // ============ IMPORT CHATLOG ============
+  function getLineColor(rawLine) {
+    const t = rawLine.trim();
+    if (t.startsWith('*')) return '#C2A2DA';
+    if (/\(\(.*\)\)/.test(t)) return '#B4B4B4';
+    if (t.endsWith('*')) return '#9ACD32';
+    if (/\bshouts:\s*/i.test(t)) return '#FFA500';
+    if (/\bwhispers:\s*/i.test(t)) return '#ADD8E6';
+    if (/\b(radio|telepon|phone)\b/i.test(t)) return '#90EE90';
+    return '#FFFFFF';
+  }
+
+  function isJunkLine(line) {
+    const t = line.trim();
+    if (t === '') return true;
+    if (/\[ADVERTISEMENT\]/i.test(t)) return true;
+    if (/\[INFO\]/i.test(t)) return true;
+    if (/\[NEWS\]/i.test(t)) return true;
+    if (/^AdmCmd[:\s]/i.test(t)) return true;
+    if (/^\[ADMIN\]/i.test(t)) return true;
+    if (/^\[ADS\]/i.test(t)) return true;
+    if (/Server Announcement/i.test(t)) return true;
+    return false;
+  }
+
+  $('importChatlogBtn').addEventListener('click', () => {
+    $('chatlogFileInput').click();
+  });
+
+  $('chatlogFileInput').addEventListener('change', function(e) {
+    const f = e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const text = ev.target.result;
+      chatlogRawLines = text.split(/\r?\n/);
+      chatlogPickedMap = {};
+      $('modalSearch').value = '';
+      modalSearchQuery = '';
+      $('modalFilterJunk').checked = true;
+      modalFilterJunk = true;
+      openModal();
+    };
+    reader.onerror = () => showToast('Gagal membaca file');
+    reader.readAsText(f);
+    setTimeout(() => { e.target.value = ''; }, 100);
+  });
+
+  function openModal() {
+    $('chatlogModal').classList.add('show');
+    renderModalList();
+    setTimeout(() => {
+      const list = $('modalList');
+      list.scrollTop = list.scrollHeight;
+    }, 100);
+  }
+
+  function closeModal() {
+    $('chatlogModal').classList.remove('show');
+  }
+
+  $('modalCloseX').addEventListener('click', closeModal);
+  $('modalDoneBtn').addEventListener('click', closeModal);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && $('chatlogModal').classList.contains('show')) closeModal();
+  });
+
+  function renderModalList() {
+    const list = $('modalList');
+    list.innerHTML = '';
+    const query = modalSearchQuery.toLowerCase().trim();
+    let visibleCount = 0;
+    const visibleIndices = [];
+    chatlogRawLines.forEach((line, idx) => {
+      if (line.trim() === '') return;
+      if (modalFilterJunk && isJunkLine(line)) return;
+      if (query !== '' && line.toLowerCase().indexOf(query) === -1) return;
+      visibleIndices.push(idx);
+    });
+
+    if (visibleIndices.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'chat-empty';
+      empty.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>${query ? 'Tidak ada baris yang cocok dengan "' + escapeHtml(query) + '"' : 'Tidak ada baris chat'}`;
+      list.appendChild(empty);
+      $('modalStats').textContent = '0 baris';
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    visibleIndices.forEach(idx => {
+      const rawLine = chatlogRawLines[idx];
+      const picked = !!chatlogPickedMap[idx];
+      const row = document.createElement('div');
+      row.className = 'chat-row' + (picked ? ' picked' : '');
+      row.dataset.idx = idx;
+
+      const textDiv = document.createElement('div');
+      textDiv.className = 'chat-row-text';
+      textDiv.style.color = getLineColor(rawLine);
+      textDiv.textContent = rawLine.trim();
+
+      const btns = document.createElement('div');
+      btns.className = 'chat-row-btns';
+
+      if (picked) {
+        const check = document.createElement('button');
+        check.className = 'chat-btn chat-btn-check';
+        check.innerHTML = '✓';
+        check.disabled = true;
+        btns.appendChild(check);
+      } else {
+        const btnTop = document.createElement('button');
+        btnTop.className = 'chat-btn chat-btn-top';
+        btnTop.textContent = '+ Top';
+        btnTop.addEventListener('click', (e) => {
+          e.stopPropagation();
+          addLineToChat(idx, 'top');
+        });
+        btns.appendChild(btnTop);
+
+        const btnBot = document.createElement('button');
+        btnBot.className = 'chat-btn chat-btn-bot';
+        btnBot.textContent = '+ Bot';
+        btnBot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          addLineToChat(idx, 'bot');
+        });
+        btns.appendChild(btnBot);
+      }
+
+      row.appendChild(textDiv);
+      row.appendChild(btns);
+      frag.appendChild(row);
+      visibleCount++;
+    });
+
+    list.appendChild(frag);
+    $('modalStats').textContent = `${visibleCount} baris ditampilkan · ${Object.keys(chatlogPickedMap).length} dipilih`;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function addLineToChat(idx, target) {
+    if (chatlogPickedMap[idx]) return;
+    let line = chatlogRawLines[idx];
+    if (!line) return;
+
+    if ($('removeTimestamp').checked) {
+      line = line.replace(/^\[\d{1,2}:\d{2}:\d{2}\]\s*/, '');
+    }
+
+    const textarea = target === 'top' ? $('topChat') : $('bottomChat');
+    const current = textarea.value;
+    if (current.trim() === '') {
+      textarea.value = line;
+    } else {
+      textarea.value = current.replace(/\s*$/, '') + '\n' + line;
+    }
+
+    chatlogPickedMap[idx] = true;
+    refreshChat();
+    saveDraftDebounced();
+
+    const row = $('modalList').querySelector(`.chat-row[data-idx="${idx}"]`);
+    if (row) {
+      row.classList.add('picked');
+      const btns = row.querySelector('.chat-row-btns');
+      if (btns) {
+        btns.innerHTML = '';
+        const check = document.createElement('button');
+        check.className = 'chat-btn chat-btn-check';
+        check.innerHTML = '✓';
+        check.disabled = true;
+        btns.appendChild(check);
+      }
+    }
+
+    $('modalStats').textContent = `${$('modalList').querySelectorAll('.chat-row').length} baris ditampilkan · ${Object.keys(chatlogPickedMap).length} dipilih`;
+    showToast(target === 'top' ? '✓ Ditambahkan ke Top' : '✓ Ditambahkan ke Bottom');
+  }
+
+  $('modalSearch').addEventListener('input', e => {
+    modalSearchQuery = e.target.value;
+    renderModalList();
+  });
+
+  $('modalFilterJunk').addEventListener('change', e => {
+    modalFilterJunk = e.target.checked;
+    renderModalList();
+  });
+
+  // ============ INIT ============
+  function init() {
+    setCanvasSize(1280, 720);
+    const loaded = loadDraft();
+    if (!loaded) {
+      $('topChat').value = '';
+      $('bottomChat').value = '';
+    }
+    loadSampleScene();
+    refreshChat();
+    renderPresetGrid();
+    setupPresetCarouselDrag();
+
+    requestAnimationFrame(() => {
+      const active = tabBtns.find(b => b.classList.contains('active')) || tabBtns[0];
+      if (active) moveTabIndicatorTo(active);
+    });
+    setTimeout(() => {
+      const active = tabBtns.find(b => b.classList.contains('active')) || tabBtns[0];
+      if (active) moveTabIndicatorTo(active);
+    }, 400);
+    setTimeout(() => {
+      const active = tabBtns.find(b => b.classList.contains('active')) || tabBtns[0];
+      if (active) moveTabIndicatorTo(active);
+    }, 1200);
+
+    if (loaded) {
+      showToast('Draft terakhir dimuat');
+      if (activePreset) {
+        document.querySelectorAll('.preset-card').forEach(c => {
+          c.classList.toggle('active', c.dataset.presetKey === activePreset);
+        });
+      }
+    }
+
+    try {
+      const visited = localStorage.getItem('ssrp-editor-visited');
+      if (!visited) {
+        setTimeout(() => {
+          openGuide();
+          localStorage.setItem('ssrp-editor-visited', '1');
+        }, 800);
+      }
+    } catch (e) {}
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
